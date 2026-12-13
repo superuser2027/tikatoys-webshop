@@ -82,7 +82,7 @@ window.render = function() {
         ${p.isChristmas ? '<span class="xmas-badge">🎄 KERST TOPPER</span>' : ''}
         <button class="like-btn" onclick="toggleLike('${p.id}')">${isLiked ? '❤️' : '🤍'}</button>
         <div>
-          <img src="${p.imageUrl}" alt="${p.name}" loading="lazy">
+          <img src="${p.imageUrl}" onerror="this.onerror=null;this.src='${p.fallbackImg || 'https://unsplash.com'}'" alt="${p.name}" loading="lazy">
           <div class="stars">${stars} <span style="color:#94a3b8;font-weight:400;">(${p.reviewsCount || 24})</span></div>
           <h3 style="margin:0.4rem 0;font-size:1.05rem;">${p.name}</h3>
           <p style="font-size:0.85rem;color:#cbd5e1;margin:0 0 0.6rem;">${p.description}</p>
