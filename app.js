@@ -158,10 +158,13 @@ window.checkout = function() {
   if (!cart.length) return alert('Je winkelmand is nog leeg!');
   const name = document.getElementById('cust-name').value || 'Kerst Klant';
   const address = document.getElementById('cust-addr').value || 'Nederland';
+  const zip = document.getElementById('cust-zip')?.value || '3011AA';
+  const city = document.getElementById('cust-city')?.value || 'Rotterdam';
+  const phone = document.getElementById('cust-phone')?.value || '0612345678';
   fetch('/api/order', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ customer: { name, address, paymentMethod: selectedPay }, items: cart })
+    body: JSON.stringify({ customer: { name, address, zip, city, phone, paymentMethod: selectedPay }, items: cart })
   })
   .then(r => r.json())
   .then(res => {

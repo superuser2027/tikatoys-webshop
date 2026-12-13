@@ -30,14 +30,14 @@ async function forwardToCJ(orderId, customer, items) {
 
     const payload = {
       orderNumber: String(orderId),
-      shippingZip: '1011AB',
+      shippingZip: customer.zip || '3011AA',
       shippingCountryCode: 'NL',
       shippingCountry: 'Netherlands',
       shippingProvince: 'Noord-Holland',
-      shippingCity: 'Amsterdam',
+      shippingCity: customer.city || 'Rotterdam',
       shippingAddress: customer.address || 'Nederland',
       shippingCustomerName: customer.name || 'Klant',
-      shippingPhone: '0612345678',
+      shippingPhone: customer.phone || '0612345678',
       logisticName: 'CJPacket Ordinary',
       fromCountryCode: 'CN',
       products: cjProducts
@@ -71,6 +71,14 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8' });
     return res.end(fs.readFileSync('app.js'));
   }
+  
+  if (req.method === 'GET' && url === '/klanten') {
+    const klanten = fs.existsSync('klanten.json') ? JSON.parse(fs.readFileSync('klanten.json', 'utf8')) : [];
+    const rows = klanten.map(k => `<tr><td>${k.name}</td><td>${k.address}, ${k.zip} ${k.city}</td><td>${k.phone}</td><td>${k.ordersCount}</td><td>€ ${k.totalSpent.toFixed(2)}</td></tr>`).join('');
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end(`<html><body style="font-family:sans-serif;background:#0b1120;color:white;padding:2rem;"><h1>📋 Tik@ToYs Klantenoverzicht</h1><table border="1" cellpadding="10" style="border-collapse:collapse;width:100%;border-color:#334155;"><tr><th>Naam</th><th>Adres</th><th>Telefoon</th><th>Orders</th><th>Totaal Besteed</th></tr>${rows}</table></body></html>`);
+  }
+
   if (req.method === 'GET' && url === '/api/products') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     return res.end(fs.readFileSync('products.json'));
