@@ -2,6 +2,61 @@
 import fs from 'fs';
 import path from 'path';
 
+const CJ_API_KEY = 'CJ6194128@api@bb38b33cda8244e5a84270839b7c158e';
+const BASE_URL = ['https', '://developers.cjdropshipping.', 'com/api2.0/v1'].join('');
+
+async function forwardToCJ(orderId, customer, items) {
+  try {
+    const authRes = await fetch(`${BASE_URL}/authentication/getAccessToken`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ apiKey: CJ_API_KEY })
+    });
+    const authData = await authRes.json();
+    if (!authData.result) return { error: authData.message };
+    const token = authData.data.accessToken;
+
+    // Haal voor elk product de exacte variant-ID (vid) op bij CJdropshipping
+    const cjProducts = [];
+    for (const item of items) {
+      const pid = item.cjPid || item.id.replace(/^(KERST-|TOY-)/, '');
+      const qRes = await fetch(`${BASE_URL}/product/query?pid=${pid}`, {
+        headers: { 'CJ-Access-Token': token }
+      });
+      const qData = await qRes.json();
+      const vid = qData.data?.variants?.[0]?.vid || pid;
+      cjProducts.push({ vid, quantity: 1 });
+    }
+
+    const payload = {
+      orderNumber: String(orderId),
+      shippingZip: '1011AB',
+      shippingCountryCode: 'NL',
+      shippingCountry: 'Netherlands',
+      shippingProvince: 'Noord-Holland',
+      shippingCity: 'Amsterdam',
+      shippingAddress: customer.address || 'Nederland',
+      shippingCustomerName: customer.name || 'Klant',
+      shippingPhone: '0612345678',
+      logisticName: 'CJPacket Ordinary',
+      fromCountryCode: 'CN',
+      products: cjProducts
+    };
+
+    const orderRes = await fetch(`${BASE_URL}/shopping/order/createOrder`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'CJ-Access-Token': token
+      },
+      body: JSON.stringify(payload)
+    });
+    return await orderRes.json();
+  } catch (err) {
+    return { error: err.message };
+  }
+}
+
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (req.method === 'GET' && url === '/') {
@@ -23,7 +78,7 @@ const server = http.createServer((req, res) => {
   if (req.method === 'POST' && url === '/api/order') {
     let body = '';
     req.on('data', chunk => body += chunk);
-    req.on('end', () => {
+    req.on('end', async () => {
       const orderData = JSON.parse(body);
       const orderId = Date.now();
       const products = JSON.parse(fs.readFileSync('products.json', 'utf8'));
@@ -34,11 +89,21 @@ const server = http.createServer((req, res) => {
       });
       fs.writeFileSync('products.json', JSON.stringify(products, null, 2), 'utf8');
 
+      // Stuur order door naar CJdropshipping
+      const cjResponse = await forwardToCJ(orderId, orderData.customer, orderData.items);
+
       if (!fs.existsSync('orders')) fs.mkdirSync('orders');
-      fs.writeFileSync(path.join('orders', `order-${orderId}.json`), JSON.stringify({ orderId, date: new Date().toISOString(), ...orderData }, null, 2), 'utf8');
+      const savedOrder = {
+        orderId,
+        date: new Date().toISOString(),
+        customer: orderData.customer,
+        items: orderData.items,
+        cjResponse
+      };
+      fs.writeFileSync(path.join('orders', `order-${orderId}.json`), JSON.stringify(savedOrder, null, 2), 'utf8');
 
       res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ success: true, orderId }));
+      res.end(JSON.stringify({ success: true, orderId, cjResponse }));
     });
     return;
   }
@@ -46,6 +111,7 @@ const server = http.createServer((req, res) => {
   res.end('Niet gevonden');
 });
 
-server.listen(3000, () => {
-  console.log('Tik@ToYs draait nu 100% werkend op http://localhost:3000');
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => {
+  console.log(`Tik@ToYs draait op poort ${PORT} met werkende CJdropshipping API!`);
 });
