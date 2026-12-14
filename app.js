@@ -6,17 +6,55 @@ let currentCat = '';
 let currentAge = '';
 let selectedPay = 'iDEAL';
 
-const vList = [
-  'https://googleapis.com',
-  'https://googleapis.com',
-  'https://googleapis.com',
-  'https://googleapis.com'
-];
 
-window.addEventListener('DOMContentLoaded', () => {
-  ['hero-video', 'reel-1', 'reel-2', 'reel-3'].forEach((id, i) => {
+
+
+
+
+
+
+
+function startSequentialVideos() {
+  if (!ghVideos.length) return;
+  ['hero-video', 'reel-1', 'reel-2', 'reel-3'].forEach((id, slotIndex) => {
     const v = document.getElementById(id);
-    if (v) { v.src = vList[i]; v.muted = true; v.play().catch(() => {}); }
+    if (!v) return;
+    let current = slotIndex % ghVideos.length;
+    v.loop = false;
+    v.muted = true;
+    v.preload = 'auto';
+    v.src = ghVideos[current];
+    v.play().catch(() => {});
+    v.onended = () => {
+      current = (current + 1) % ghVideos.length;
+      v.src = ghVideos[current];
+      v.play().catch(() => {});
+    };
+  });
+}
+
+const ghVideos = ['https://raw.githubusercontent.com/superuser2027/tikatoys-webshop/main/videos/feest1.webm', 'https://raw.githubusercontent.com/superuser2027/tikatoys-webshop/main/videos/feest2.webm', 'https://raw.githubusercontent.com/superuser2027/tikatoys-webshop/main/videos/feest3.webm', 'https://raw.githubusercontent.com/superuser2027/tikatoys-webshop/main/videos/feest4.webm'];
+
+function startSequentialVideos() {
+  if (!ghVideos.length) return;
+  ['hero-video', 'reel-1', 'reel-2', 'reel-3'].forEach((id, slotIndex) => {
+    const v = document.getElementById(id);
+    if (!v) return;
+    let current = slotIndex % ghVideos.length;
+    v.loop = false;
+    v.muted = true;
+    v.preload = 'auto';
+    v.src = ghVideos[current];
+    v.play().catch(() => {});
+    v.onended = () => {
+      current = (current + 1) % ghVideos.length;
+      v.src = ghVideos[current];
+      v.play().catch(() => {});
+    };
+  });
+}
+
+window.addEventListener('DOMContentLoaded', startSequentialVideos); }
   });
 
   fetch('/api/products')
@@ -82,7 +120,7 @@ window.render = function() {
         ${p.isChristmas ? '<span class="xmas-badge">🎄 KERST TOPPER</span>' : ''}
         <button class="like-btn" onclick="toggleLike('${p.id}')">${isLiked ? '❤️' : '🤍'}</button>
         <div>
-          <img src="${p.imageUrl}" onerror="this.onerror=null;this.src='${p.fallbackImg || 'https://unsplash.com'}'" alt="${p.name}" loading="lazy">
+          <img src="${p.imageUrl}" alt="${p.name}" loading="lazy">
           <div class="stars">${stars} <span style="color:#94a3b8;font-weight:400;">(${p.reviewsCount || 24})</span></div>
           <h3 style="margin:0.4rem 0;font-size:1.05rem;">${p.name}</h3>
           <p style="font-size:0.85rem;color:#cbd5e1;margin:0 0 0.6rem;">${p.description}</p>
@@ -158,13 +196,10 @@ window.checkout = function() {
   if (!cart.length) return alert('Je winkelmand is nog leeg!');
   const name = document.getElementById('cust-name').value || 'Kerst Klant';
   const address = document.getElementById('cust-addr').value || 'Nederland';
-  const zip = document.getElementById('cust-zip')?.value || '3011AA';
-  const city = document.getElementById('cust-city')?.value || 'Rotterdam';
-  const phone = document.getElementById('cust-phone')?.value || '0612345678';
   fetch('/api/order', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ customer: { name, address, zip, city, phone, paymentMethod: selectedPay }, items: cart })
+    body: JSON.stringify({ customer: { name, address, paymentMethod: selectedPay }, items: cart })
   })
   .then(r => r.json())
   .then(res => {
