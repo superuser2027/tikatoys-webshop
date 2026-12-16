@@ -16,29 +16,30 @@
     </div>
   </div>
 
-  
-<div style="background:#0f172a;border-bottom:1px solid #1e293b;padding:0.45rem 1.5rem;display:flex;gap:1.5rem;font-size:0.85rem;justify-content:center;flex-wrap:wrap;">
-  <a href="/" style="color:#38bdf8;text-decoration:none;font-weight:600;">🏠 Winkel</a>
-  <a href="/categorie/bouwen" style="color:#cbd5e1;text-decoration:none;">🧱 Bouwen</a>
-  <a href="/categorie/knuffels" style="color:#cbd5e1;text-decoration:none;">🧸 Knuffels</a>
-  <a href="/categorie/autos" style="color:#cbd5e1;text-decoration:none;">🏎️ Auto's</a>
-  <a href="/categorie/spellen" style="color:#cbd5e1;text-decoration:none;">🎲 Spellen</a>
-  <a href="/over-ons" style="color:#cbd5e1;text-decoration:none;">ℹ️ Over Tik@ToYs</a>
-  <a href="/verzending" style="color:#cbd5e1;text-decoration:none;">🚚 Verzending & Retour</a>
-  <a href="/klanten" style="color:#fbbf24;text-decoration:none;">📋 Klanten & Orders</a>
-</div>
-<header>
+  <div style="background:#0f172a;border-bottom:1px solid #1e293b;padding:0.45rem 1.5rem;display:flex;gap:1.5rem;font-size:0.85rem;justify-content:center;flex-wrap:wrap;">
+    <a href="/" style="color:#38bdf8;text-decoration:none;font-weight:600;">🏠 Winkel</a>
+    <a href="/categorie/bouwen" style="color:#cbd5e1;text-decoration:none;">🧱 Bouwen</a>
+    <a href="/categorie/knuffels" style="color:#cbd5e1;text-decoration:none;">🧸 Knuffels</a>
+    <a href="/categorie/autos" style="color:#cbd5e1;text-decoration:none;">🏎️ Auto's</a>
+    <a href="/categorie/spellen" style="color:#cbd5e1;text-decoration:none;">🎲 Spellen</a>
+    <a href="/over-ons" style="color:#cbd5e1;text-decoration:none;">ℹ️ Over Tik@ToYs</a>
+    <a href="/verzending" style="color:#cbd5e1;text-decoration:none;">🚚 Verzending & Retour</a>
+    <a href="/klanten" style="color:#fbbf24;text-decoration:none;">📋 Klanten & Orders</a>
+  </div>
+
+  <header>
     <div class="logo">🚀 Tik<span class="at">@</span>ToYs <small style="font-size:0.85rem;background:#06b6d4;color:#0b1120;padding:2px 8px;border-radius:6px;font-weight:900;">NL</small></div>
     <div class="search-bar">
       <input type="text" id="search" placeholder="Zoek speelgoed, robot, kerstcadeau..." oninput="render()">
     </div>
     <div class="header-actions">
-      <select id="season-select" onchange="changeSeason(this.value)">
-        <option value="holidays">🎄 🎁 Cadeauwijzer & Leeftijd</option>
-        <option value="winter">❄️ Winter Tech (Jan-Feb)</option>
-        <option value="spring">🌱 Solar Spring (Mrt-Mei)</option>
-        <option value="summer">☀️ Cyber Summer (Jun-Aug)</option>
-        <option value="future">🔮 Back to Future (Sep-Okt)</option>
+      <select id="season-select" onchange="applyGiftGuide(this.value)">
+        <option value="">🎁 Cadeauwijzer (Kies leeftijd/thema)</option>
+        <option value="kerst">🎄 Top Kerstcadeaus 2026</option>
+        <option value="0-3">🍼 Cadeaus 0 - 3 Jaar</option>
+        <option value="4-7">🧸 Cadeaus 4 - 7 Jaar</option>
+        <option value="8-12">🚀 Cadeaus 8 - 12 Jaar</option>
+        <option value="13-18">🎮 Cadeaus 13 - 18 Jaar</option>
       </select>
       <button class="icon-btn" onclick="toggleDrawer('wishlist-drawer')">❤️ Likes (<span id="like-count">0</span>)</button>
       <button class="icon-btn" style="background:#06b6d4;color:#0b1120;" onclick="toggleDrawer('cart-drawer')">🛒 Mandje (<span id="cart-count">0</span>)</button>
@@ -47,11 +48,11 @@
 
   <nav class="cat-nav">
     <button class="nav-pill active" onclick="setCategory('', this)">Alles</button>
-    <button class="nav-pill" onclick="setCategory('🧱 Bouwen & Constructie', this)">🤖 🧱 Bouwen & Constructie</button>
-    <button class="nav-pill" onclick="setCategory('🧸 Knuffels & Poppen', this)">💡 🧸 Knuffels & Poppen</button>
-    <button class="nav-pill" onclick="setCategory('🏎️ Auto's & Actie', this)">🌿 🏎️ Auto's & Actie</button>
-    <button class="nav-pill" onclick="setCategory('🎲 Bordspellen & Puzzels', this)">🧠 🎲 Bordspellen & Puzzels</button>
-    <button class="nav-pill xmas-pill" onclick="setCategory('🎄 🎄 Kerstcadeaus', this)">🎄 🎄 Kerstcadeaus</button>
+    <button class="nav-pill" onclick="setCategory('🧱 Bouwen & Constructie', this)">🧱 Bouwen & Constructie</button>
+    <button class="nav-pill" onclick="setCategory('🧸 Knuffels & Poppen', this)">🧸 Knuffels & Poppen</button>
+    <button class="nav-pill" onclick="setCategory('🏎️ Auto's & Actie', this)">🏎️ Auto's & Actie</button>
+    <button class="nav-pill" onclick="setCategory('🎲 Bordspellen & Puzzels', this)">🎲 Bordspellen & Puzzels</button>
+    <button class="nav-pill xmas-pill" onclick="setCategory('🎄 Kerstcadeaus', this)">🎄 Kerstcadeaus</button>
   </nav>
 
   <section class="hero-section">
@@ -59,7 +60,7 @@
       <span style="background:#facc15;color:#0b1120;font-weight:900;padding:4px 12px;border-radius:20px;width:fit-content;margin-bottom:0.8rem;">🎅 DE ONLINE SPEELGOEDWINKEL VAN NEDERLAND</span>
       <h2>Magische Feestcadeaus voor elk kind!</h2>
       <p>Ontdek onze futuristische speelgoedcollectie en speciale Kerst-afdeling. Direct uit voorraad geleverd met gratis ruimte-cadeauverpakking.</p>
-      <button class="hero-cta" onclick="setCategory('🎄 🎄 Kerstcadeaus')">Bekijk de 🎄 Kerstcadeaus →</button>
+      <button class="hero-cta" onclick="setCategory('🎄 Kerstcadeaus')">Bekijk de 🎄 Kerstcadeaus →</button>
     </div>
 
     <div class="video-card">
@@ -75,15 +76,27 @@
   <section class="video-reels">
     <div class="reel-item">
       <video id="reel-1" autoplay muted loop playsinline></video>
-      <div class="reel-label"><span>🎄 Magische Kerst Cadeaus</span><span style="color:#facc15;">KERST 2026</span></div>
+      <div class="reel-label"><span>🎄 Kerst Cadeaus</span><span style="color:#facc15;">KERST</span></div>
     </div>
     <div class="reel-item">
       <video id="reel-2" autoplay muted loop playsinline></video>
-      <div class="reel-label"><span>🤖 🧱 Bouwen & Constructie Actie</span><span style="color:#06b6d4;">#TikAToYs</span></div>
+      <div class="reel-label"><span>🧱 Bouwen & Lego</span><span style="color:#06b6d4;">#TikAToYs</span></div>
     </div>
     <div class="reel-item">
       <video id="reel-3" autoplay muted loop playsinline></video>
-      <div class="reel-label"><span>💡 🧸 Knuffels & Poppen Speelgoed</span><span style="color:#84cc16;">POPULAIR</span></div>
+      <div class="reel-label"><span>🧸 Knuffels</span><span style="color:#84cc16;">CUTE</span></div>
+    </div>
+    <div class="reel-item">
+      <video id="reel-4" autoplay muted loop playsinline></video>
+      <div class="reel-label"><span>🏎️ RC Auto's</span><span style="color:#f97316;">ACTIE</span></div>
+    </div>
+    <div class="reel-item">
+      <video id="reel-5" autoplay muted loop playsinline></video>
+      <div class="reel-label"><span>🤖 Robots & Tech</span><span style="color:#a855f7;">TECH</span></div>
+    </div>
+    <div class="reel-item">
+      <video id="reel-6" autoplay muted loop playsinline></video>
+      <div class="reel-label"><span>🎲 Spellen & Puzzels</span><span style="color:#38bdf8;">TOP</span></div>
     </div>
   </section>
 
@@ -120,7 +133,7 @@
     </div>
     <div id="cart-items" style="margin:1rem 0;"></div>
     <label style="display:block;margin:0.6rem 0;font-size:0.9rem;cursor:pointer;">
-      <input type="checkbox" id="gift-wrap" onchange="updateCart()"> 🎁 Ruimte-cadeauverpakking (+ € 2,95)
+      <input type="checkbox" id="gift-wrap" onchange="updateCart()" style="margin-right:0.5rem;"> 🎁 Ruimte-cadeauverpakking (+ € 2,95)
     </label>
     <p style="font-size:1.2rem;"><strong>Totaal: € <span id="cart-total">0,00</span></strong></p>
 
@@ -134,8 +147,7 @@
     </div>
 
     <input type="text" id="cust-name" placeholder="Voor- en achternaam" style="width:100%;padding:0.6rem;margin-bottom:0.5rem;border:1px solid #334155;background:#0f172a;color:white;border-radius:6px;">
-    <input type="text" id="cust-addr" placeholder="Straat + huisnr, Postcode Plaats" style="width:100%;padding:0.6rem;margin-bottom:0.8rem;border:1px solid #334155;background:#0f172a;color:white;border-radius:6px;">
-    
+    <input type="text" id="cust-addr" placeholder="Straat + huisnr" style="width:100%;padding:0.6rem;margin-bottom:0.5rem;border:1px solid #334155;background:#0f172a;color:white;border-radius:6px;">
     <input type="text" id="cust-zip" placeholder="Postcode (bijv. 3011 AA)" style="width:100%;padding:0.6rem;margin-bottom:0.5rem;border:1px solid #334155;background:#0f172a;color:white;border-radius:6px;">
     <input type="text" id="cust-city" placeholder="Woonplaats" style="width:100%;padding:0.6rem;margin-bottom:0.5rem;border:1px solid #334155;background:#0f172a;color:white;border-radius:6px;">
     <input type="text" id="cust-phone" placeholder="Telefoonnummer" style="width:100%;padding:0.6rem;margin-bottom:0.8rem;border:1px solid #334155;background:#0f172a;color:white;border-radius:6px;">

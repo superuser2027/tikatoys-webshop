@@ -1,231 +1,136 @@
-
 let products = [];
-let cart = [];
-let likes = JSON.parse(localStorage.getItem('tikatoys_likes') || '[]');
-let currentCat = '';
-let currentAge = '';
-let selectedPay = 'iDEAL';
-
-
-
-
-
-
-
-
-
-function startSequentialVideos() {
-  if (!ghVideos.length) return;
-  ['hero-video', 'reel-1', 'reel-2', 'reel-3'].forEach((id, slotIndex) => {
-    const v = document.getElementById(id);
-    if (!v) return;
-    let current = slotIndex % ghVideos.length;
-    v.loop = false;
-    v.muted = true;
-    v.preload = 'auto';
-    v.src = ghVideos[current];
-    v.play().catch(() => {});
-    v.onended = () => {
-      current = (current + 1) % ghVideos.length;
-      v.src = ghVideos[current];
-      v.play().catch(() => {});
-    };
-  });
+let cart = JSON.parse(localStorage.getItem("tikatoys_cart") || "[]");
+let likes = JSON.parse(localStorage.getItem("tikatoys_likes") || "[]");
+let currentCat = "";
+let currentAge = "";
+let selectedPay = "iDEAL";
+function toPlaylistEmbed(ids, fallbackUrl) {
+  const ytE = ["https://www.youtube", ".com/embed/"].join("");
+  if (Array.isArray(ids) && ids.length > 0) {
+    const first = ids[0];
+    const list = ids.join(",");
+    return ytE + first + "?autoplay=1&mute=1&loop=1&playlist=" + list + "&controls=1&rel=0";
+  }
+  const id = (fallbackUrl || "").includes("/shorts/")
+    ? fallbackUrl.split("/shorts/")[1].split(/[?&]/)[0]
+    : (fallbackUrl || "").includes("v=")
+      ? fallbackUrl.split("v=")[1].split(/[?&]/)[0]
+      : "xQ6xgDI7Whc";
+  return ytE + id + "?autoplay=1&mute=1&loop=1&playlist=" + id + "&controls=1&rel=0";
 }
-
-const ghVideos = ['https://raw.githubusercontent.com/superuser2027/tikatoys-webshop/main/videos/feest1.webm', 'https://raw.githubusercontent.com/superuser2027/tikatoys-webshop/main/videos/feest2.webm', 'https://raw.githubusercontent.com/superuser2027/tikatoys-webshop/main/videos/feest3.webm', 'https://raw.githubusercontent.com/superuser2027/tikatoys-webshop/main/videos/feest4.webm'];
-
 function startSequentialVideos() {
-  if (!ghVideos.length) return;
-  ['hero-video', 'reel-1', 'reel-2', 'reel-3'].forEach((id, slotIndex) => {
-    const v = document.getElementById(id);
-    if (!v) return;
-    let current = slotIndex % ghVideos.length;
-    v.loop = false;
-    v.muted = true;
-    v.preload = 'auto';
-    v.src = ghVideos[current];
-    v.play().catch(() => {});
-    v.onended = () => {
-      current = (current + 1) % ghVideos.length;
-      v.src = ghVideos[current];
-      v.play().catch(() => {});
-    };
-  });
-}
-
-window.addEventListener('DOMContentLoaded', startSequentialVideos); }
-  });
-
-  fetch('/api/products')
-    .then(r => r.json())
-    .then(data => {
-      products = Array.isArray(data) ? data : [];
-      updateLikesUI();
-      render();
-    })
-    .catch(() => {
-      document.getElementById('result-count').innerText = 'Geen producten geladen';
+  fetch("/api/video-links").then(r => r.json()).then(cfg => {
+    const rLists = Array.isArray(cfg.reelPlaylists) ? cfg.reelPlaylists : [];
+    const reels = Array.isArray(cfg.reels) ? cfg.reels : [];
+    const slots = [
+      { id: "hero-video", ids: cfg.heroPlaylist, url: cfg.heroVideo },
+      { id: "reel-1", ids: rLists[0], url: reels[0] },
+      { id: "reel-2", ids: rLists[1], url: reels[1] },
+      { id: "reel-3", ids: rLists[2], url: reels[2] },
+      { id: "reel-4", ids: rLists[3], url: reels[3] },
+      { id: "reel-5", ids: rLists[4], url: reels[4] },
+      { id: "reel-6", ids: rLists[5], url: reels[5] }
+    ];
+    slots.forEach(s => {
+      const el = document.getElementById(s.id);
+      if (!el) return;
+      const wrap = document.createElement("div");
+      wrap.className = s.id === "hero-video" ? "video-frame-wrap hero-frame-wrap" : "video-frame-wrap";
+      if (s.id !== "hero-video") wrap.style.cssText = "width:100%;height:100%;";
+      const ifr = document.createElement("iframe");
+      ifr.src = toPlaylistEmbed(s.ids, s.url);
+      ifr.allow = "autoplay; encrypted-media; fullscreen";
+      ifr.allowFullscreen = true;
+      wrap.appendChild(ifr);
+      el.replaceWith(wrap);
     });
+  }).catch(() => {});
+}
+window.addEventListener("DOMContentLoaded", () => {
+  startSequentialVideos();
+  updateCart();
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("cat")) currentCat = params.get("cat");
+  if (params.get("age")) currentAge = params.get("age");
+  fetch("/api/products").then(r => r.json()).then(data => {
+    products = Array.isArray(data) ? data : [];
+    if (params.get("add")) { addToCart(params.get("add")); toggleDrawer("cart-drawer"); }
+    if (currentCat) document.getElementById("section-title").innerText = currentCat;
+    updateLikesUI(); render();
+  }).catch(() => { const el = document.getElementById("result-count"); if (el) el.innerText = "Geen producten geladen"; });
 });
-
 window.setCategory = function(cat, btn) {
   currentCat = cat;
-  document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  document.getElementById('section-title').innerText = cat || 'Alle Futuristische Speelgoed Toppers';
+  document.querySelectorAll(".nav-pill").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  document.getElementById("section-title").innerText = cat || "Alle Speelgoed Toppers";
   render();
 };
-
 window.setAge = function(age) {
   currentAge = age;
+  document.getElementById("section-title").innerText = age ? "Speelgoed voor " + age + " jaar" : "Alle Speelgoed Toppers";
   render();
 };
-
-window.changeSeason = function(s) {
-  const b = document.getElementById('hero-banner');
-  const map = {
-    holidays: 'linear-gradient(135deg, #7f1d1d, #991b1b, #14532d)',
-    winter: 'linear-gradient(135deg, #0369a1, #38bdf8)',
-    spring: 'linear-gradient(135deg, #15803d, #84cc16)',
-    summer: 'linear-gradient(135deg, #ea580c, #06b6d4)',
-    future: 'linear-gradient(135deg, #581c87, #334155)'
-  };
-  if (b) b.style.background = map[s] || map.holidays;
+window.applyGiftGuide = function(val) {
+  if (!val) { currentCat = ""; currentAge = ""; document.getElementById("section-title").innerText = "Alle Speelgoed Toppers"; }
+  else if (val === "kerst") { currentAge = ""; currentCat = "Kerstcadeaus"; document.getElementById("section-title").innerText = "Top Kerstcadeaus 2026"; }
+  else { currentCat = ""; currentAge = val; document.getElementById("section-title").innerText = "Cadeauwijzer: " + val + " jaar"; }
+  render();
 };
-
 window.render = function() {
-  const q = (document.getElementById('search')?.value || '').toLowerCase();
+  const q = (document.getElementById("search")?.value || "").toLowerCase();
   const filtered = products.filter(p => {
-    if (q && !(p.name || '').toLowerCase().includes(q) && !(p.description || '').toLowerCase().includes(q)) return false;
+    if (q && !(p.name || "").toLowerCase().includes(q) && !(p.description || "").toLowerCase().includes(q)) return false;
     if (currentCat) {
-      if (currentCat.includes('Kerst')) {
-        if (!p.isChristmas && !(p.category || '').includes('Kerst')) return false;
-      } else if (p.category !== currentCat) return false;
+      const catLow = currentCat.toLowerCase();
+      if (catLow.includes("kerst")) { if (!p.isChristmas && !(p.category || "").toLowerCase().includes("kerst")) return false; }
+      else { const cleanCat = catLow.replace(/[^a-z& ]/g, "").trim(); if (!(p.category || "").toLowerCase().includes(cleanCat)) return false; }
     }
     if (currentAge) {
-      const [min, max] = currentAge.split('-').map(Number);
-      if ((p.ageMax || 12) < min || (p.ageMin || 3) > max) return false;
+      const parts = currentAge.split("-").map(Number);
+      if ((p.ageMax ?? 12) < parts[0] || (p.ageMin ?? 0) > parts[1]) return false;
     }
     return true;
   });
-
-  document.getElementById('result-count').innerText = filtered.length + ' artikelen';
-  document.getElementById('grid').innerHTML = filtered.map(p => {
+  document.getElementById("result-count").innerText = filtered.length + " artikelen";
+  const grid = document.getElementById("grid"); grid.innerHTML = "";
+  filtered.forEach(p => {
     const isLiked = likes.includes(p.id);
-    const stars = '★'.repeat(Math.round(p.rating || 5)) + '☆'.repeat(5 - Math.round(p.rating || 5));
-    return `
-      <div class="card">
-        <span class="discount-badge">-${p.discountPct || 18}%</span>
-        ${p.isChristmas ? '<span class="xmas-badge">🎄 KERST TOPPER</span>' : ''}
-        <button class="like-btn" onclick="toggleLike('${p.id}')">${isLiked ? '❤️' : '🤍'}</button>
-        <div>
-          <img src="${p.imageUrl}" alt="${p.name}" loading="lazy">
-          <div class="stars">${stars} <span style="color:#94a3b8;font-weight:400;">(${p.reviewsCount || 24})</span></div>
-          <h3 style="margin:0.4rem 0;font-size:1.05rem;">${p.name}</h3>
-          <p style="font-size:0.85rem;color:#cbd5e1;margin:0 0 0.6rem;">${p.description}</p>
-        </div>
-        <div>
-          <div style="font-size:0.85rem;color:#84cc16;font-weight:700;">● Op voorraad (${p.stock || 25} stuks)</div>
-          <div class="price-row">
-            <span class="price">€ ${Number(p.price).toFixed(2).replace('.', ',')}</span>
-            <span class="old-price">€ ${Number(p.oldPrice || p.price * 1.2).toFixed(2).replace('.', ',')}</span>
-          </div>
-          <button class="buy-btn" onclick="addToCart('${p.id}')">+ In winkelmand</button>
-        </div>
-      </div>`;
-  }).join('');
-};
-
-window.toggleLike = function(id) {
-  likes = likes.includes(id) ? likes.filter(x => x !== id) : [...likes, id];
-  localStorage.setItem('tikatoys_likes', JSON.stringify(likes));
-  updateLikesUI();
-  render();
-};
-
-function updateLikesUI() {
-  document.getElementById('like-count').innerText = likes.length;
-  const likedProds = products.filter(p => likes.includes(p.id));
-  document.getElementById('wishlist-items').innerHTML = likedProds.length ? likedProds.map(p =>
-    `<div style="display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0;border-bottom:1px solid #334155;">
-      <span style="font-size:0.9rem;">${p.name}</span>
-      <button onclick="addToCart('${p.id}')" style="background:#06b6d4;color:#0b1120;font-weight:bold;border:none;padding:4px 8px;border-radius:4px;cursor:pointer;">+ Mand</button>
-    </div>`
-  ).join('') : '<p style="color:#94a3b8;">Klik op het hartje bij een product om het op te slaan!</p>';
-}
-
-window.shareWishlist = function() {
-  const link = window.location.origin + '/?lijst=' + likes.join(',');
-  navigator.clipboard?.writeText(link);
-  alert('Deellink gekopieerd voor familie & vrienden:\n' + link);
-};
-
-window.toggleDrawer = function(id) {
-  const el = document.getElementById(id);
-  if (el) el.style.display = el.style.display === 'block' ? 'none' : 'block';
-};
-
-window.addToCart = function(id) {
-  const prod = products.find(p => p.id === id);
-  if (prod) cart.push(prod);
-  updateCart();
-};
-
-window.updateCart = function() {
-  document.getElementById('cart-count').innerText = cart.length;
-  document.getElementById('cart-items').innerHTML = cart.map((c, idx) =>
-    `<div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;font-size:0.9rem;">
-      <span>${c.name}</span>
-      <span>€ ${Number(c.price).toFixed(2).replace('.', ',')} <a href="#" onclick="cart.splice(${idx},1);updateCart();return false;" style="color:#f87171;text-decoration:none;">✕</a></span>
-    </div>`
-  ).join('');
-  const wrapCost = document.getElementById('gift-wrap')?.checked ? 2.95 : 0;
-  const total = cart.reduce((s, c) => s + Number(c.price), 0) + wrapCost;
-  document.getElementById('cart-total').innerText = total.toFixed(2).replace('.', ',');
-};
-
-window.selectPay = function(el, method) {
-  selectedPay = method;
-  document.querySelectorAll('.pay-opt').forEach(o => o.classList.remove('selected'));
-  el.classList.add('selected');
-  document.getElementById('selected-pay-label').innerText = method;
-};
-
-window.checkout = function() {
-  if (!cart.length) return alert('Je winkelmand is nog leeg!');
-  const name = document.getElementById('cust-name').value || 'Kerst Klant';
-  const address = document.getElementById('cust-addr').value || 'Nederland';
-  fetch('/api/order', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ customer: { name, address, paymentMethod: selectedPay }, items: cart })
-  })
-  .then(r => r.json())
-  .then(res => {
-    alert(`🎉 Bedankt ${name}! Betaling via ${selectedPay} voltooid. Order #${res.orderId} is doorgestuurd!`);
-    cart = []; updateCart(); toggleDrawer('cart-drawer');
+    const stars = "★".repeat(Math.round(p.rating || 5)) + "☆".repeat(5 - Math.round(p.rating || 5));
+    const price = Number(p.price).toFixed(2).replace(".", ",");
+    const oldPrice = Number(p.oldPrice || p.price * 1.2).toFixed(2).replace(".", ",");
+    const card = document.createElement("div"); card.className = "card";
+    const b1 = document.createElement("span"); b1.className = "discount-badge"; b1.innerText = "-" + (p.discountPct || 18) + "%"; card.appendChild(b1);
+    if (p.isChristmas) { const b2 = document.createElement("span"); b2.className = "xmas-badge"; b2.innerText = "(🎄) KERST TOPPER"; card.appendChild(b2); }
+    const lb = document.createElement("button"); lb.className = "like-btn"; lb.innerText = isLiked ? "❤️" : "(🤍)"; lb.onclick = () => toggleLike(p.id); card.appendChild(lb);
+    const top = document.createElement("div");
+    const aImg = document.createElement("a"); aImg.href = "/product?id=" + p.id;
+    const img = document.createElement("img"); img.src = p.imageUrl; img.alt = p.name; img.loading = "lazy"; img.style.cssText = "width:100%;height:210px;object-fit:cover;border-radius:10px;display:block;"; img.onerror = function(){ this.onerror=null; this.src="https://placehold.co"; };
+    aImg.appendChild(img); top.appendChild(aImg);
+    const st = document.createElement("div"); st.className = "stars"; st.innerText = stars + " (" + (p.reviewsCount || 24) + ")"; top.appendChild(st);
+    const meta = document.createElement("div"); meta.style.cssText = "font-size:0.75rem;color:#38bdf8;margin-top:0.2rem;"; meta.innerText = p.category + " - " + p.ageMin + "-" + p.ageMax + " jaar"; top.appendChild(meta);
+    const h3 = document.createElement("h3"); h3.style.cssText = "margin:0.35rem 0;font-size:1.05rem;";
+    const aTitle = document.createElement("a"); aTitle.href = "/product?id=" + p.id; aTitle.style.cssText = "color:white;text-decoration:none;"; aTitle.innerText = p.name + " (🔍)";
+    h3.appendChild(aTitle); top.appendChild(h3);
+    const desc = document.createElement("p"); desc.style.cssText = "font-size:0.85rem;color:#cbd5e1;margin:0 0 0.6rem;"; desc.innerText = p.description; top.appendChild(desc);
+    card.appendChild(top);
+    const bot = document.createElement("div");
+    const stk = document.createElement("div"); stk.style.cssText = "font-size:0.85rem;color:#84cc16;font-weight:700;"; stk.innerText = "● Op voorraad (" + (p.stock || 25) + " stuks)"; bot.appendChild(stk);
+    const pr = document.createElement("div"); pr.className = "price-row";
+    const sp1 = document.createElement("span"); sp1.className = "price"; sp1.innerText = "€ " + price; pr.appendChild(sp1);
+    const sp2 = document.createElement("span"); sp2.className = "old-price"; sp2.innerText = "€ " + oldPrice; pr.appendChild(sp2);
+    bot.appendChild(pr);
+    const btn = document.createElement("button"); btn.className = "buy-btn"; btn.innerText = "+ In winkelmand"; btn.onclick = () => addToCart(p.id); bot.appendChild(btn);
+    card.appendChild(bot); grid.appendChild(card);
   });
 };
-
-window.toggleSupport = function() {
-  const box = document.getElementById('support-box');
-  if (box) box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
-};
-
-window.sendSupport = function() {
-  const inp = document.getElementById('support-input');
-  const txt = inp.value.trim();
-  if (!txt) return;
-  const msgs = document.getElementById('support-messages');
-  msgs.innerHTML += `<div class="msg-user">${txt}</div>`;
-  inp.value = '';
-  setTimeout(() => {
-    let reply = 'Bedankt voor je bericht! Levertijd in NL is 2-4 werkdagen via Sendcloud en je hebt 14 dagen retourrecht.';
-    const low = txt.toLowerCase();
-    if (low.includes('kerst') || low.includes('cadeau')) reply = '🎄 Klik bovenaan op "🎄 Kerst Afdeling" voor onze populairste kerstcadeaus met ruimte-inpakservice!';
-    else if (low.includes('betal') || low.includes('ideal') || low.includes('klarna')) reply = '💳 Bij Tik@ToYs betaal je veilig met iDEAL, Klarna, PayPal, Apple Pay, Creditcard en Bancontact.';
-    msgs.innerHTML += `<div class="msg-bot">${reply}</div>`;
-    msgs.scrollTop = msgs.scrollHeight;
-  }, 300);
-};
+window.toggleLike = function(id) { likes = likes.includes(id) ? likes.filter(x => x !== id) : likes.concat(id); localStorage.setItem("tikatoys_likes", JSON.stringify(likes)); updateLikesUI(); render(); };
+function updateLikesUI() { document.getElementById("like-count").innerText = likes.length; const likedProds = products.filter(p => likes.includes(p.id)); const box = document.getElementById("wishlist-items"); box.innerHTML = ""; if (!likedProds.length) { const p = document.createElement("p"); p.style.color = "#94a3b8"; p.innerText = "Klik op het hartje bij een product om het op te slaan!"; box.appendChild(p); return; } likedProds.forEach(p => { const row = document.createElement("div"); row.style.cssText = "display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0;border-bottom:1px solid #334155;"; const sp = document.createElement("span"); sp.style.fontSize = "0.9rem"; sp.innerText = p.name; const btn = document.createElement("button"); btn.style.cssText = "background:#06b6d4;color:#0b1120;font-weight:bold;border:none;padding:4px 8px;border-radius:4px;cursor:pointer;"; btn.innerText = "+ Mand"; btn.onclick = () => addToCart(p.id); row.appendChild(sp); row.appendChild(btn); box.appendChild(row); }); }
+window.shareWishlist = function() { const link = window.location.origin + "/?lijst=" + likes.join(","); navigator.clipboard?.writeText(link); alert("Deellink gekopieerd: " + link); };
+window.toggleDrawer = function(id) { const el = document.getElementById(id); if (el) el.style.display = el.style.display === "block" ? "none" : "block"; };
+window.addToCart = function(id) { const prod = products.find(p => p.id === id); if (prod) { cart.push(prod); localStorage.setItem("tikatoys_cart", JSON.stringify(cart)); } updateCart(); };
+window.updateCart = function() { document.getElementById("cart-count").innerText = cart.length; const box = document.getElementById("cart-items"); box.innerHTML = ""; cart.forEach((c, idx) => { const row = document.createElement("div"); row.style.cssText = "display:flex;justify-content:space-between;margin-bottom:0.4rem;font-size:0.9rem;"; const s1 = document.createElement("span"); s1.innerText = c.name; const s2 = document.createElement("span"); s2.innerText = "€ " + Number(c.price).toFixed(2).replace(".", ",") + " "; const del = document.createElement("a"); del.href = "#"; del.style.cssText = "color:#f87171;text-decoration:none;font-weight:bold;"; del.innerText = "✕"; del.onclick = (e) => { e.preventDefault(); cart.splice(idx, 1); localStorage.setItem("tikatoys_cart", JSON.stringify(cart)); updateCart(); }; s2.appendChild(del); row.appendChild(s1); row.appendChild(s2); box.appendChild(row); }); const wrapCost = document.getElementById("gift-wrap")?.checked ? 2.95 : 0; const total = cart.reduce((s, c) => s + Number(c.price), 0) + wrapCost; document.getElementById("cart-total").innerText = total.toFixed(2).replace(".", ","); };
+window.selectPay = function(el, method) { selectedPay = method; document.querySelectorAll(".pay-opt").forEach(o => o.classList.remove("selected")); el.classList.add("selected"); document.getElementById("selected-pay-label").innerText = method; };
+window.checkout = function() { if (!cart.length) return alert("Je winkelmand is nog leeg!"); const name = document.getElementById("cust-name")?.value || "Klant"; const address = document.getElementById("cust-addr")?.value || "Nederland"; const zip = document.getElementById("cust-zip")?.value || "3011AA"; const city = document.getElementById("cust-city")?.value || "Rotterdam"; const phone = document.getElementById("cust-phone")?.value || "0612345678"; fetch("/api/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ customer: { name, address, zip, city, phone, paymentMethod: selectedPay }, items: cart }) }).then(r => r.json()).then(res => { alert("Bedankt " + name + "! Order #" + res.orderId + " is doorgestuurd!"); cart = []; localStorage.setItem("tikatoys_cart", "[]"); updateCart(); toggleDrawer("cart-drawer"); }); };
+window.toggleSupport = function() { const box = document.getElementById("support-box"); if (box) box.style.display = box.style.display === "flex" ? "none" : "flex"; };
+window.sendSupport = function() { const inp = document.getElementById("support-input"); const txt = inp.value.trim(); if (!txt) return; const msgs = document.getElementById("support-messages"); const u = document.createElement("div"); u.className = "msg-user"; u.innerText = txt; msgs.appendChild(u); inp.value = ""; setTimeout(() => { let reply = "Bedankt voor je bericht! Levertijd in NL is 2-4 werkdagen."; const low = txt.toLowerCase(); if (low.includes("kerst")) reply = "Klik bovenaan op Kerstcadeaus of gebruik de Cadeauwijzer!"; const b = document.createElement("div"); b.className = "msg-bot"; b.innerText = reply; msgs.appendChild(b); msgs.scrollTop = msgs.scrollHeight; }, 300); };

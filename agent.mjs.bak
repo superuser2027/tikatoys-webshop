@@ -1,0 +1,42 @@
+﻿import fs from 'fs';
+import path from 'path';
+import { execSync } from 'child_process';
+import { agent, createOmega, createProviderFromModel, tool } from '@future-agi/omega-core';
+
+const readFile = tool({
+  name: 'read_file',
+  description: 'Lees een bestand uit de projectmap',
+  inputSchema: { filename: 'string' },
+  execute: ({ filename }) => fs.readFileSync(path.resolve(filename), 'utf8')
+});
+
+const writeFile = tool({
+  name: 'write_file',
+  description: 'Schrijf of overschrijf een bestand in de projectmap',
+  inputSchema: { filename: 'string', content: 'string' },
+  execute: ({ filename, content }) => {
+    fs.writeFileSync(path.resolve(filename), content, 'utf8');
+    return `Bestand ${filename} succesvol opgeslagen!`;
+  }
+});
+
+const runCmd = tool({
+  name: 'run_cmd',
+  description: 'Voer een Node-commando uit in de projectmap',
+  inputSchema: { command: 'string' },
+  execute: ({ command }) => execSync(command, { encoding: 'utf8' })
+});
+
+export const shopManager = agent({
+  id: 'shop-manager',
+  name: 'Tik@ToYs Manager',
+  instructions: 'Je bent de autonome webshop-manager van Tik@ToYs in C:\\Users\\einge\\omega-project. Gebruik read_file, write_file en run_cmd om bestanden direct aan te passen en te testen.',
+  model: 'openrouter:openrouter/free',
+  tools: [readFile, writeFile, runCmd]
+});
+
+export const app = (studio) => createOmega({
+  ...studio,
+  agents: [shopManager],
+  providers: [createProviderFromModel('openrouter:openrouter/free')]
+});

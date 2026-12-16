@@ -1,6 +1,7 @@
-﻿import fs from 'fs';
+import 'dotenv/config';
+import fs from 'fs';
 
-const CJ_API_KEY = 'CJ6194128@api@bb38b33cda8244e5a84270839b7c158e';
+const CJ_API_KEY = process.env.CJ_API_KEY;
 const BASE_URL = ['https', '://developers.cjdropshipping.', 'com/api2.0/v1'].join('');
 
 async function fetchBatch(token, keyword, defaultCat, isChristmas) {

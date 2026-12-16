@@ -1,0 +1,1 @@
+{"name":"tikatoys-studio","entries":[{"id":"shop-manager","kind":"agent","module":"./agent.mjs","export":"shopManager","label":"Tik@ToYs Manager"}]}
