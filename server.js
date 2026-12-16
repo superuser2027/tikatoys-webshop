@@ -13,6 +13,7 @@ const navItems = new Array(
   new Array("/categorie/autos", "🏎️ Autos", "#cbd5e1"),
   new Array("/categorie/spellen", "(🎲) Spellen", "#cbd5e1"),
   new Array("/categorie/kerst", "(🎄) Kerstcadeaus", "#facc15"),
+  new Array("/nieuws-veiligheid", "📰 Speelgoed Nieuws NL", "#ffca3a"),
   new Array("/over-ons", "ℹ️ Over TiK@ToYs", "#cbd5e1"),
   new Array("/verzending", "(🚚) Verzending & Retour", "#cbd5e1"),
   new Array("/klanten", "(📋) Klanten & Orders", "#fbbf24")
@@ -63,6 +64,32 @@ const server = http.createServer((req, res) => {
     }).join("");
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
     return res.end(wrapPage(info.at(0), el("div", "style=" + JSON.stringify("max-width:1250px;margin:auto;padding:0 1.5rem 3rem;"), el("h1", "", info.at(0) + " (" + items.length + " artikelen)") + el("div", "style=" + JSON.stringify("display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem;"), cards))));
+  }
+    if (req.method === "GET" && url === "/nieuws-veiligheid") {
+    const cardStyle = "background:#1e293b;border:1px solid #334155;border-radius:14px;padding:1.2rem;margin-bottom:1rem;";
+    const body = el("div", "style=" + JSON.stringify("max-width:900px;margin:auto;padding:1rem 1.5rem 3rem;line-height:1.7;"),
+      el("a", "href='/' style='color:#38bdf8;text-decoration:none;font-weight:bold;'", "← Terug naar de winkel") +
+      el("h1", "style='margin-top:0.8rem;'", "📰 Speelgoed Nieuws & Veiligheidsregels in Nederland") +
+      el("p", "style='color:#cbd5e1;font-size:1.05rem;'", "Alles wat ouders en cadeau-kopers in Nederland moeten weten over veilig, duurzaam en leeftijdsgeschikt speelgoed.") +
+      el("div", "style=" + JSON.stringify(cardStyle),
+        el("h3", "style='color:#39ff14;margin-top:0;'", "1. Verplichte CE-markering & Europese EN-71 Norm") +
+        el("p", "", "In Nederland ziet de Nederlandse Voedsel- en Warenautoriteit (NVWA) erop toe dat al het speelgoed een geldige CE-markering draagt. Dit betekent dat het speelgoed is getest op mechanische veiligheid, brandbaarheid en chemische stoffen (geen schadelijke weekmakers).")
+      ) +
+      el("div", "style=" + JSON.stringify(cardStyle),
+        el("h3", "style='color:#ffca3a;margin-top:0;'", "2. Leeftijdsadvies & Kleine Onderdelen (0?3 jaar)") +
+        el("p", "", "Kleine kinderen stoppen speelgoed vaak in hun mond. Daarom is in Nederland een duidelijke waarschuwing verplicht voor speelgoed met losse onderdelen onder de 3 jaar. Gebruik op TiK@ ToYs onze leeftijdsfilters (0-3, 4-7, 8-12 en 13-18 jaar) om direct veilig te kiezen.")
+      ) +
+      el("div", "style=" + JSON.stringify(cardStyle),
+        el("h3", "style='color:#38bdf8;margin-top:0;'", "3. Knoopcelbatterijen & Magnetisch Speelgoed") +
+        el("p", "", "Speelgoed met licht en geluid moet in Nederland voorzien zijn van een batterijvakje dat alleen met een schroevendraaier te openen is, zodat kinderen niet bij knoopcelbatterijen of sterke magneetjes kunnen komen.")
+      ) +
+      el("div", "style=" + JSON.stringify(cardStyle),
+        el("h3", "style='color:#ff70a6;margin-top:0;'", "4. Trend in Nederland: Duurzaam Houten & Educatief Speelgoed") +
+        el("p", "", "Nederlandse gezinnen kiezen steeds vaker voor Montessori-puzzels, houten bouwblokken en STEM-robots die de creativiteit en motoriek stimuleren zonder overbodig plastic.")
+      )
+    );
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+    return res.end(wrapPage("Speelgoed Nieuws & Veiligheid Nederland", body));
   }
   if (req.method === "GET" && url === "/over-ons") {
     const body = el("div", "style=" + JSON.stringify("max-width:850px;margin:auto;padding:1rem 1.5rem 3rem;line-height:1.7;"), el("h1", "", "(🚀) Over TiK@ToYs Nederland") + el("p", "", "TiK@ToYs is de online speelgoed- en cadeauwinkel van Nederland en Belgie. Wij combineren leerzaam houten speelgoed, knuffels en bordspellen met de nieuwste gadgets en feestelijke kerstcadeaus.") + el("h3", "", "Waarom ouders voor TiK@ToYs kiezen:") + el("ul", "", el("li", "", el("strong", "", "100% Veilig & CE-gecertificeerd: ") + "Al ons speelgoed voldoet aan de Europese EN-71 veiligheidsnormen.") + el("li", "", el("strong", "", "Gratis Verzending vanaf € 20,-: ") + "Altijd geleverd met Track & Trace code.") + el("li", "", el("strong", "", "14 Dagen Bedenktijd: ") + "Niet tevreden? Eenvoudig retourneren via ons retourportaal.") + el("li", "", el("strong", "", "Cadeau-inpakservice: ") + "Optioneel feestelijk ingepakt geleverd.")) + el("p", "", "Vragen? Mail ons via " + el("strong", "", "support@tikatoys.nl") + " of gebruik de live chat rechtsonder op de hoofdpagina."));
