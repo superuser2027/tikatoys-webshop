@@ -124,6 +124,16 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
     return res.end(wrapPage(p.name, body));
   }
+    if (req.method === "GET" && url === "/api/seasonal-videos") {
+    const m = new Date().getMonth() + 1;
+    const all = JSON.parse(fs.readFileSync("video-links.json", "utf8"));
+    let key = "kerst";
+    if (m >= 3 && m <= 5) key = "lente";
+    else if (m >= 6 && m <= 8) key = "zomer";
+    else if (m >= 9 && m <= 10) key = "herfst";
+    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+    return res.end(JSON.stringify({ season: key, ...all.seasons[key] }));
+  }
   if (req.method === "GET" && url === "/api/products") { res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" }); return res.end(fs.readFileSync("products.json")); }
   if (req.method === "POST" && url === "/api/order") {
     let body = ""; req.on("data", chunk => body += chunk);

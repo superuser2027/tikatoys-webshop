@@ -1,44 +1,191 @@
 {
-  "updatedAt": "2026-12-16T18:07:20.060Z",
-  "heroPlaylist": [
-    "aqz-KE-bpKQ",
-    "YE7VzlLtp-4",
-    "eRsGyueVLvQ",
-    "_cMxCa2p5tg"
-  ],
-  "heroVideo": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-  "reelPlaylists": [
-    [
-      "aqz-KE-bpKQ",
-      "YE7VzlLtp-4"
-    ],
-    [
-      "eRsGyueVLvQ",
-      "aqz-KE-bpKQ"
-    ],
-    [
-      "_cMxCa2p5tg",
-      "YE7VzlLtp-4"
-    ],
-    [
-      "YE7VzlLtp-4",
-      "eRsGyueVLvQ"
-    ],
-    [
-      "aqz-KE-bpKQ",
-      "_cMxCa2p5tg"
-    ],
-    [
-      "eRsGyueVLvQ",
-      "YE7VzlLtp-4"
-    ]
-  ],
-  "reels": [
-    "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-    "https://www.youtube.com/watch?v=YE7VzlLtp-4",
-    "https://www.youtube.com/watch?v=eRsGyueVLvQ",
-    "https://www.youtube.com/watch?v=_cMxCa2p5tg",
-    "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-    "https://www.youtube.com/watch?v=YE7VzlLtp-4"
-  ]
+  "updatedAt": "2026-12-16T18:11:16.448Z",
+  "seasons": {
+    "kerst": {
+      "label": "?? Kerst & Winter Speelgoed",
+      "hero": [
+        "WyOkjW5FqBU",
+        "TveP5djhdF4",
+        "YVysWhnrSLU",
+        "jbqKDREGekI"
+      ],
+      "reels": [
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4"
+        ],
+        [
+          "w4C3hRTmQ80",
+          "m5J68_oqh4E",
+          "oCSjYQ1YZA4",
+          "C3GclThJ_1s"
+        ],
+        [
+          "2GWBlsBsjfA",
+          "iaJCJfaZP-g",
+          "LekY12uvuVw",
+          "z-4_Adt25dE"
+        ],
+        [
+          "s4DHPlCClN8",
+          "X3NZmS1WvAg",
+          "GjrITXkHGS4",
+          "3ZIRA21LbsQ"
+        ],
+        [
+          "joVm9To85hI",
+          "j6CeMpznsSQ",
+          "qw677sB5Lk8",
+          "Ejf8liicEas"
+        ],
+        [
+          "aO0eib2g4cs",
+          "oCBMsgiP8TU",
+          "L31QwSTZVbw",
+          "AZPzetvoVxI"
+        ]
+      ]
+    },
+    "lente": {
+      "label": "?? Lente & Pasen Speelgoed",
+      "hero": [
+        "Az6aPnPM02I",
+        "6sHiiFXIjeo",
+        "sIogqhkfDHs",
+        "m9hisUVMqSk"
+      ],
+      "reels": [
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4",
+          "eRsGyueVLvQ",
+          "_cMxCa2p5tg"
+        ],
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4",
+          "eRsGyueVLvQ",
+          "_cMxCa2p5tg"
+        ],
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4",
+          "eRsGyueVLvQ",
+          "_cMxCa2p5tg"
+        ],
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4",
+          "eRsGyueVLvQ",
+          "_cMxCa2p5tg"
+        ],
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4",
+          "eRsGyueVLvQ",
+          "_cMxCa2p5tg"
+        ],
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4",
+          "eRsGyueVLvQ",
+          "_cMxCa2p5tg"
+        ]
+      ]
+    },
+    "zomer": {
+      "label": "?? Zomer & Buitenspeelgoed",
+      "hero": [
+        "uqLPExzbJCE",
+        "GynHmzh1b5M",
+        "qhm-_UdUseA",
+        "Ns7x_c_nqdk"
+      ],
+      "reels": [
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4",
+          "eRsGyueVLvQ",
+          "_cMxCa2p5tg"
+        ],
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4",
+          "eRsGyueVLvQ",
+          "_cMxCa2p5tg"
+        ],
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4",
+          "eRsGyueVLvQ",
+          "_cMxCa2p5tg"
+        ],
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4",
+          "eRsGyueVLvQ",
+          "_cMxCa2p5tg"
+        ],
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4",
+          "eRsGyueVLvQ",
+          "_cMxCa2p5tg"
+        ],
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4",
+          "eRsGyueVLvQ",
+          "_cMxCa2p5tg"
+        ]
+      ]
+    },
+    "herfst": {
+      "label": "?? Herfst & Spellen Seizoen",
+      "hero": [
+        "a2AJGz11Jzo",
+        "cf4EZAeAe7c",
+        "3-j6_pmxLF8",
+        "07T6d69VPdI"
+      ],
+      "reels": [
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4",
+          "eRsGyueVLvQ",
+          "_cMxCa2p5tg"
+        ],
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4",
+          "eRsGyueVLvQ",
+          "_cMxCa2p5tg"
+        ],
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4",
+          "eRsGyueVLvQ",
+          "_cMxCa2p5tg"
+        ],
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4",
+          "eRsGyueVLvQ",
+          "_cMxCa2p5tg"
+        ],
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4",
+          "eRsGyueVLvQ",
+          "_cMxCa2p5tg"
+        ],
+        [
+          "aqz-KE-bpKQ",
+          "YE7VzlLtp-4",
+          "eRsGyueVLvQ",
+          "_cMxCa2p5tg"
+        ]
+      ]
+    }
+  }
 }

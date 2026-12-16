@@ -6,18 +6,19 @@ let currentAge = "";
 let selectedPay = "iDEAL";
 function toPlaylistEmbed(ids) {
   const base = ["https://www.youtube-nocookie", ".com/embed/"].join("");
-  const list = (Array.isArray(ids) && ids.length) ? ids : ["aqz-KE-bpKQ", "YE7VzlLtp-4", "eRsGyueVLvQ", "_cMxCa2p5tg"];
+  const list = (Array.isArray(ids) && ids.length) ? ids : ["aqz-KE-bpKQ", "YE7VzlLtp-4", "eRsGyueVLvQ"];
   return base + list[0] + "?autoplay=1&mute=1&loop=1&playlist=" + list.join(",") + "&controls=0&modestbranding=1&rel=0&playsinline=1";
 }
-function startSequentialVideos() {
+function applySeasonVideos(data) {
+  const r = Array.isArray(data?.reels) ? data.reels : [];
   const slots = [
-    { id: "hero-video", ids: ["aqz-KE-bpKQ", "YE7VzlLtp-4", "eRsGyueVLvQ", "_cMxCa2p5tg"] },
-    { id: "reel-1", ids: ["aqz-KE-bpKQ", "YE7VzlLtp-4"] },
-    { id: "reel-2", ids: ["eRsGyueVLvQ", "aqz-KE-bpKQ"] },
-    { id: "reel-3", ids: ["_cMxCa2p5tg", "YE7VzlLtp-4"] },
-    { id: "reel-4", ids: ["YE7VzlLtp-4", "eRsGyueVLvQ"] },
-    { id: "reel-5", ids: ["aqz-KE-bpKQ", "_cMxCa2p5tg"] },
-    { id: "reel-6", ids: ["eRsGyueVLvQ", "YE7VzlLtp-4"] }
+    { id: "hero-video", ids: data?.hero || ["aqz-KE-bpKQ", "YE7VzlLtp-4"] },
+    { id: "reel-1", ids: r[0] || ["aqz-KE-bpKQ", "YE7VzlLtp-4"] },
+    { id: "reel-2", ids: r[1] || ["eRsGyueVLvQ", "aqz-KE-bpKQ"] },
+    { id: "reel-3", ids: r[2] || ["_cMxCa2p5tg", "YE7VzlLtp-4"] },
+    { id: "reel-4", ids: r[3] || ["YE7VzlLtp-4", "eRsGyueVLvQ"] },
+    { id: "reel-5", ids: r[4] || ["aqz-KE-bpKQ", "_cMxCa2p5tg"] },
+    { id: "reel-6", ids: r[5] || ["eRsGyueVLvQ", "YE7VzlLtp-4"] }
   ];
   slots.forEach(s => {
     const el = document.getElementById(s.id);
@@ -33,6 +34,12 @@ function startSequentialVideos() {
     wrap.appendChild(ifr);
     el.replaceWith(wrap);
   });
+}
+function startSequentialVideos() {
+  fetch("/api/seasonal-videos")
+    .then(r => r.json())
+    .then(data => applySeasonVideos(data))
+    .catch(() => applySeasonVideos(null));
 }
 window.addEventListener("DOMContentLoaded", () => {
   startSequentialVideos();
