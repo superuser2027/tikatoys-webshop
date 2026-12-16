@@ -5,46 +5,41 @@ let currentCat = "";
 let currentAge = "";
 let selectedPay = "iDEAL";
 function toPlaylistEmbed(ids, fallbackUrl) {
-  const ytE = ["https://www.youtube", ".com/embed/"].join("");
-  if (Array.isArray(ids) && ids.length > 0) {
-    const first = ids[0];
-    const list = ids.join(",");
-    return ytE + first + "?autoplay=1&mute=1&loop=1&playlist=" + list + "&controls=1&rel=0";
-  }
-  const id = (fallbackUrl || "").includes("/shorts/")
-    ? fallbackUrl.split("/shorts/")[1].split(/[?&]/)[0]
-    : (fallbackUrl || "").includes("v=")
-      ? fallbackUrl.split("v=")[1].split(/[?&]/)[0]
-      : "xQ6xgDI7Whc";
-  return ytE + id + "?autoplay=1&mute=1&loop=1&playlist=" + id + "&controls=1&rel=0";
+  const base = ["https://www.youtube", ".com/embed/"].join("");
+  const safeList = (Array.isArray(ids) && ids.length) ? ids : ["aqz-KE-bpKQ", "YE7VzlLtp-4", "LXb3EKWsInQ", "xQ6xgDI7Whc"];
+  const first = safeList[0];
+  return base + first + "?autoplay=1&mute=1&loop=1&playlist=" + safeList.join(",") + "&controls=1&rel=0";
+}
+function renderVideoSlots(cfg) {
+  const rLists = Array.isArray(cfg?.reelPlaylists) ? cfg.reelPlaylists : [];
+  const slots = [
+    { id: "hero-video", ids: cfg?.heroPlaylist || ["aqz-KE-bpKQ", "YE7VzlLtp-4", "LXb3EKWsInQ"] },
+    { id: "reel-1", ids: rLists[0] || ["aqz-KE-bpKQ", "YE7VzlLtp-4"] },
+    { id: "reel-2", ids: rLists[1] || ["LXb3EKWsInQ", "aqz-KE-bpKQ"] },
+    { id: "reel-3", ids: rLists[2] || ["YE7VzlLtp-4", "xQ6xgDI7Whc"] },
+    { id: "reel-4", ids: rLists[3] || ["xQ6xgDI7Whc", "LXb3EKWsInQ"] },
+    { id: "reel-5", ids: rLists[4] || ["aqz-KE-bpKQ", "xQ6xgDI7Whc"] },
+    { id: "reel-6", ids: rLists[5] || ["LXb3EKWsInQ", "YE7VzlLtp-4"] }
+  ];
+  slots.forEach(s => {
+    const el = document.getElementById(s.id);
+    if (!el) return;
+    const wrap = document.createElement("div");
+    wrap.className = s.id === "hero-video" ? "video-frame-wrap hero-frame-wrap" : "video-frame-wrap";
+    if (s.id !== "hero-video") wrap.style.cssText = "width:100%;height:100%;";
+    const ifr = document.createElement("iframe");
+    ifr.src = toPlaylistEmbed(s.ids);
+    ifr.allow = "autoplay; encrypted-media; fullscreen";
+    ifr.allowFullscreen = true;
+    wrap.appendChild(ifr);
+    el.replaceWith(wrap);
+  });
 }
 function startSequentialVideos() {
-  fetch("/api/video-links").then(r => r.json()).then(cfg => {
-    const rLists = Array.isArray(cfg.reelPlaylists) ? cfg.reelPlaylists : [];
-    const reels = Array.isArray(cfg.reels) ? cfg.reels : [];
-    const slots = [
-      { id: "hero-video", ids: cfg.heroPlaylist, url: cfg.heroVideo },
-      { id: "reel-1", ids: rLists[0], url: reels[0] },
-      { id: "reel-2", ids: rLists[1], url: reels[1] },
-      { id: "reel-3", ids: rLists[2], url: reels[2] },
-      { id: "reel-4", ids: rLists[3], url: reels[3] },
-      { id: "reel-5", ids: rLists[4], url: reels[4] },
-      { id: "reel-6", ids: rLists[5], url: reels[5] }
-    ];
-    slots.forEach(s => {
-      const el = document.getElementById(s.id);
-      if (!el) return;
-      const wrap = document.createElement("div");
-      wrap.className = s.id === "hero-video" ? "video-frame-wrap hero-frame-wrap" : "video-frame-wrap";
-      if (s.id !== "hero-video") wrap.style.cssText = "width:100%;height:100%;";
-      const ifr = document.createElement("iframe");
-      ifr.src = toPlaylistEmbed(s.ids, s.url);
-      ifr.allow = "autoplay; encrypted-media; fullscreen";
-      ifr.allowFullscreen = true;
-      wrap.appendChild(ifr);
-      el.replaceWith(wrap);
-    });
-  }).catch(() => {});
+  fetch("/api/video-links")
+    .then(r => r.json())
+    .then(cfg => renderVideoSlots(cfg))
+    .catch(() => renderVideoSlots(null));
 }
 window.addEventListener("DOMContentLoaded", () => {
   startSequentialVideos();

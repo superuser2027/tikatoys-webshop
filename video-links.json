@@ -1,120 +1,44 @@
 {
-  "updatedAt": "2026-12-16T17:19:20.410Z",
+  "updatedAt": "2026-12-16T18:01:33.418Z",
   "heroPlaylist": [
-    "ne0nD-LrT0Y",
-    "MdTYH4ag_f4",
-    "W3RcSp0hvrc",
-    "gvL_Rrw4rMs",
-    "Jm_HUhHKWC0"
+    "aqz-KE-bpKQ",
+    "YE7VzlLtp-4",
+    "LXb3EKWsInQ",
+    "xQ6xgDI7Whc"
   ],
-  "heroVideo": "https://www.youtube.com/watch?v=ne0nD-LrT0Y",
+  "heroVideo": "https://youtube.comaqz-KE-bpKQ",
   "reelPlaylists": [
     [
-      "kQa3OdjNsjQ",
-      "3UhPF6cwr2o",
-      "oel3nTjA7qI",
-      "A6pc-dVne7w",
-      "YaCumvomwtA"
+      "aqz-KE-bpKQ",
+      "YE7VzlLtp-4"
     ],
     [
-      "nvYC0R3yGgA",
-      "teHX5sqD5_s",
-      "lR4BT2b6xaQ",
-      "3BR9YbkgqMk",
-      "-jYf-auJJUk"
+      "LXb3EKWsInQ",
+      "aqz-KE-bpKQ"
     ],
     [
-      "pvT1bhYb4cE",
-      "EixmUzMHy_c",
-      "hiSmOgubjEg",
-      "9-MiaCp_5UI",
-      "qdHdhBbTZJE"
+      "YE7VzlLtp-4",
+      "xQ6xgDI7Whc"
     ],
     [
-      "0YXTMHauzDw",
-      "N71o5zBQ2dc",
-      "RN5OZBLPjRI",
-      "_1OBfXfgZJw",
-      "tKBtpJQQhUM"
+      "xQ6xgDI7Whc",
+      "LXb3EKWsInQ"
     ],
     [
-      "QuAm4SWwoXE",
-      "PvqgaTB-7wA",
-      "lnUGLYNWZf4",
-      "c7p6qSywSYg",
-      "tOGw8aKQ5Hw"
+      "aqz-KE-bpKQ",
+      "xQ6xgDI7Whc"
     ],
     [
-      "KXnhDx3yPpA",
-      "EFi5XMW8oKc",
-      "oA19P3n-d_M",
-      "ljCSspZAVKU",
-      "HHdLqUeaAJo"
+      "LXb3EKWsInQ",
+      "YE7VzlLtp-4"
     ]
   ],
   "reels": [
-    "https://www.youtube.com/shorts/kQa3OdjNsjQ",
-    "https://www.youtube.com/shorts/nvYC0R3yGgA",
-    "https://www.youtube.com/shorts/pvT1bhYb4cE",
-    "https://www.youtube.com/shorts/0YXTMHauzDw",
-    "https://www.youtube.com/shorts/QuAm4SWwoXE",
-    "https://www.youtube.com/shorts/KXnhDx3yPpA"
-  ],
-  "categorieVideos": {
-    "kerst": [
-      "https://www.youtube.com/watch?v=ne0nD-LrT0Y",
-      "https://www.youtube.com/watch?v=MdTYH4ag_f4",
-      "https://www.youtube.com/watch?v=W3RcSp0hvrc",
-      "https://www.youtube.com/watch?v=gvL_Rrw4rMs",
-      "https://www.youtube.com/watch?v=Jm_HUhHKWC0"
-    ],
-    "trein": [
-      "https://www.youtube.com/watch?v=ne0nD-LrT0Y",
-      "https://www.youtube.com/watch?v=MdTYH4ag_f4",
-      "https://www.youtube.com/watch?v=W3RcSp0hvrc",
-      "https://www.youtube.com/watch?v=gvL_Rrw4rMs",
-      "https://www.youtube.com/watch?v=Jm_HUhHKWC0"
-    ],
-    "dino": [
-      "https://www.youtube.com/watch?v=3o58Y_Msq1Y",
-      "https://www.youtube.com/watch?v=vgHj2ZE-xTQ",
-      "https://www.youtube.com/watch?v=0rJFlcFzA18",
-      "https://www.youtube.com/watch?v=g26cfsMPjaY"
-    ],
-    "robot": [
-      "https://www.youtube.com/watch?v=QuAm4SWwoXE",
-      "https://www.youtube.com/watch?v=PvqgaTB-7wA",
-      "https://www.youtube.com/watch?v=lnUGLYNWZf4",
-      "https://www.youtube.com/watch?v=c7p6qSywSYg",
-      "https://www.youtube.com/watch?v=tOGw8aKQ5Hw"
-    ],
-    "bouwen": [
-      "https://www.youtube.com/watch?v=nvYC0R3yGgA",
-      "https://www.youtube.com/watch?v=teHX5sqD5_s",
-      "https://www.youtube.com/watch?v=lR4BT2b6xaQ",
-      "https://www.youtube.com/watch?v=3BR9YbkgqMk",
-      "https://www.youtube.com/watch?v=-jYf-auJJUk"
-    ],
-    "knuffels": [
-      "https://www.youtube.com/watch?v=pvT1bhYb4cE",
-      "https://www.youtube.com/watch?v=EixmUzMHy_c",
-      "https://www.youtube.com/watch?v=hiSmOgubjEg",
-      "https://www.youtube.com/watch?v=9-MiaCp_5UI",
-      "https://www.youtube.com/watch?v=qdHdhBbTZJE"
-    ],
-    "autos": [
-      "https://www.youtube.com/watch?v=0YXTMHauzDw",
-      "https://www.youtube.com/watch?v=N71o5zBQ2dc",
-      "https://www.youtube.com/watch?v=RN5OZBLPjRI",
-      "https://www.youtube.com/watch?v=_1OBfXfgZJw",
-      "https://www.youtube.com/watch?v=tKBtpJQQhUM"
-    ],
-    "spellen": [
-      "https://www.youtube.com/watch?v=KXnhDx3yPpA",
-      "https://www.youtube.com/watch?v=EFi5XMW8oKc",
-      "https://www.youtube.com/watch?v=oA19P3n-d_M",
-      "https://www.youtube.com/watch?v=ljCSspZAVKU",
-      "https://www.youtube.com/watch?v=HHdLqUeaAJo"
-    ]
-  }
+    "https://youtube.comaqz-KE-bpKQ",
+    "https://youtube.comLXb3EKWsInQ",
+    "https://youtube.comYE7VzlLtp-4",
+    "https://youtube.comxQ6xgDI7Whc",
+    "https://youtube.comaqz-KE-bpKQ",
+    "https://youtube.comLXb3EKWsInQ"
+  ]
 }
