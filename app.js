@@ -4,22 +4,20 @@ let likes = JSON.parse(localStorage.getItem("tikatoys_likes") || "[]");
 let currentCat = "";
 let currentAge = "";
 let selectedPay = "iDEAL";
-function toPlaylistEmbed(ids, fallbackUrl) {
-  const base = ["https://www.youtube", ".com/embed/"].join("");
-  const safeList = (Array.isArray(ids) && ids.length) ? ids : ["aqz-KE-bpKQ", "YE7VzlLtp-4", "LXb3EKWsInQ", "xQ6xgDI7Whc"];
-  const first = safeList[0];
-  return base + first + "?autoplay=1&mute=1&loop=1&playlist=" + safeList.join(",") + "&controls=1&rel=0";
+function toPlaylistEmbed(ids) {
+  const base = ["https://www.youtube-nocookie", ".com/embed/"].join("");
+  const list = (Array.isArray(ids) && ids.length) ? ids : ["aqz-KE-bpKQ", "YE7VzlLtp-4", "eRsGyueVLvQ", "_cMxCa2p5tg"];
+  return base + list[0] + "?autoplay=1&mute=1&loop=1&playlist=" + list.join(",") + "&controls=0&modestbranding=1&rel=0&playsinline=1";
 }
-function renderVideoSlots(cfg) {
-  const rLists = Array.isArray(cfg?.reelPlaylists) ? cfg.reelPlaylists : [];
+function startSequentialVideos() {
   const slots = [
-    { id: "hero-video", ids: cfg?.heroPlaylist || ["aqz-KE-bpKQ", "YE7VzlLtp-4", "LXb3EKWsInQ"] },
-    { id: "reel-1", ids: rLists[0] || ["aqz-KE-bpKQ", "YE7VzlLtp-4"] },
-    { id: "reel-2", ids: rLists[1] || ["LXb3EKWsInQ", "aqz-KE-bpKQ"] },
-    { id: "reel-3", ids: rLists[2] || ["YE7VzlLtp-4", "xQ6xgDI7Whc"] },
-    { id: "reel-4", ids: rLists[3] || ["xQ6xgDI7Whc", "LXb3EKWsInQ"] },
-    { id: "reel-5", ids: rLists[4] || ["aqz-KE-bpKQ", "xQ6xgDI7Whc"] },
-    { id: "reel-6", ids: rLists[5] || ["LXb3EKWsInQ", "YE7VzlLtp-4"] }
+    { id: "hero-video", ids: ["aqz-KE-bpKQ", "YE7VzlLtp-4", "eRsGyueVLvQ", "_cMxCa2p5tg"] },
+    { id: "reel-1", ids: ["aqz-KE-bpKQ", "YE7VzlLtp-4"] },
+    { id: "reel-2", ids: ["eRsGyueVLvQ", "aqz-KE-bpKQ"] },
+    { id: "reel-3", ids: ["_cMxCa2p5tg", "YE7VzlLtp-4"] },
+    { id: "reel-4", ids: ["YE7VzlLtp-4", "eRsGyueVLvQ"] },
+    { id: "reel-5", ids: ["aqz-KE-bpKQ", "_cMxCa2p5tg"] },
+    { id: "reel-6", ids: ["eRsGyueVLvQ", "YE7VzlLtp-4"] }
   ];
   slots.forEach(s => {
     const el = document.getElementById(s.id);
@@ -29,17 +27,12 @@ function renderVideoSlots(cfg) {
     if (s.id !== "hero-video") wrap.style.cssText = "width:100%;height:100%;";
     const ifr = document.createElement("iframe");
     ifr.src = toPlaylistEmbed(s.ids);
+    ifr.loading = "eager";
     ifr.allow = "autoplay; encrypted-media; fullscreen";
     ifr.allowFullscreen = true;
     wrap.appendChild(ifr);
     el.replaceWith(wrap);
   });
-}
-function startSequentialVideos() {
-  fetch("/api/video-links")
-    .then(r => r.json())
-    .then(cfg => renderVideoSlots(cfg))
-    .catch(() => renderVideoSlots(null));
 }
 window.addEventListener("DOMContentLoaded", () => {
   startSequentialVideos();

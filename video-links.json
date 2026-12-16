@@ -1,44 +1,44 @@
 {
-  "updatedAt": "2026-12-16T18:01:33.418Z",
+  "updatedAt": "2026-12-16T18:07:20.060Z",
   "heroPlaylist": [
     "aqz-KE-bpKQ",
     "YE7VzlLtp-4",
-    "LXb3EKWsInQ",
-    "xQ6xgDI7Whc"
+    "eRsGyueVLvQ",
+    "_cMxCa2p5tg"
   ],
-  "heroVideo": "https://youtube.comaqz-KE-bpKQ",
+  "heroVideo": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
   "reelPlaylists": [
     [
       "aqz-KE-bpKQ",
       "YE7VzlLtp-4"
     ],
     [
-      "LXb3EKWsInQ",
+      "eRsGyueVLvQ",
       "aqz-KE-bpKQ"
     ],
     [
-      "YE7VzlLtp-4",
-      "xQ6xgDI7Whc"
+      "_cMxCa2p5tg",
+      "YE7VzlLtp-4"
     ],
     [
-      "xQ6xgDI7Whc",
-      "LXb3EKWsInQ"
+      "YE7VzlLtp-4",
+      "eRsGyueVLvQ"
     ],
     [
       "aqz-KE-bpKQ",
-      "xQ6xgDI7Whc"
+      "_cMxCa2p5tg"
     ],
     [
-      "LXb3EKWsInQ",
+      "eRsGyueVLvQ",
       "YE7VzlLtp-4"
     ]
   ],
   "reels": [
-    "https://youtube.comaqz-KE-bpKQ",
-    "https://youtube.comLXb3EKWsInQ",
-    "https://youtube.comYE7VzlLtp-4",
-    "https://youtube.comxQ6xgDI7Whc",
-    "https://youtube.comaqz-KE-bpKQ",
-    "https://youtube.comLXb3EKWsInQ"
+    "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+    "https://www.youtube.com/watch?v=YE7VzlLtp-4",
+    "https://www.youtube.com/watch?v=eRsGyueVLvQ",
+    "https://www.youtube.com/watch?v=_cMxCa2p5tg",
+    "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+    "https://www.youtube.com/watch?v=YE7VzlLtp-4"
   ]
 }

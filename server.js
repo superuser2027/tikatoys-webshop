@@ -91,7 +91,7 @@ const server = http.createServer((req, res) => {
     const rawV = p.videoUrl || "https://youtu.be";
     const ytBase = ["https://www.youtube", ".com/embed/"].join("");
     const ttBase = ["https://www.tiktok", ".com/embed/v2/"].join("");
-    let embedSrc = ytBase + "xQ6xgDI7Whc?autoplay=1&mute=1&loop=1&playlist=xQ6xgDI7Whc";
+    let embedSrc = ytBase + "aqz-KE-bpKQ?autoplay=1&mute=1&loop=1&playlist=aqz-KE-bpKQ";
     if (rawV.includes("/shorts/")) { const vid = rawV.split("/shorts/")[1].split(/[?&]/)[0]; embedSrc = ytBase + vid + "?autoplay=1&mute=1&loop=1&playlist=" + vid; }
     else if (rawV.includes("v=")) { const vid = rawV.split("v=")[1].split(/[?&]/)[0]; embedSrc = ytBase + vid + "?autoplay=1&mute=1&loop=1&playlist=" + vid; }
     else if (rawV.includes("youtu.be/")) { const vid = rawV.split("youtu.be/")[1].split(/[?&]/)[0]; embedSrc = ytBase + vid + "?autoplay=1&mute=1&loop=1&playlist=" + vid; }
