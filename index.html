@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tik@ToYs NL | Futuristische Speelgoed & Kerst Superstore</title>
+  <title>TiK@ToYs NL | Futuristische Speelgoed & Kerst Superstore</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://youtube-nocookie.com">
   <link rel="preconnect" href="https://ytimg.com">
+  <link href="https://googleapis.com" rel="stylesheet">
 </head>
 <body>
   <div class="ticker-wrap">
@@ -24,7 +25,7 @@
     <a href="/categorie/knuffels" style="color:#cbd5e1;text-decoration:none;">🧸 Knuffels</a>
     <a href="/categorie/autos" style="color:#cbd5e1;text-decoration:none;">🏎️ Auto's</a>
     <a href="/categorie/spellen" style="color:#cbd5e1;text-decoration:none;">🎲 Spellen</a>
-    <a href="/over-ons" style="color:#cbd5e1;text-decoration:none;">ℹ️ Over Tik@ToYs</a>
+    <a href="/over-ons" style="color:#cbd5e1;text-decoration:none;">ℹ️ Over TiK@ToYs</a>
     <a href="/verzending" style="color:#cbd5e1;text-decoration:none;">🚚 Verzending & Retour</a>
     <a href="/klanten" style="color:#fbbf24;text-decoration:none;">📋 Klanten & Orders</a>
   </div>
@@ -50,11 +51,11 @@
 
   <nav class="cat-nav">
     <button class="nav-pill active" onclick="setCategory('', this)">Alles</button>
-    <button class="nav-pill" onclick="setCategory('🧱 Bouwen & Constructie', this)">🧱 Bouwen & Constructie</button>
-    <button class="nav-pill" onclick="setCategory('🧸 Knuffels & Poppen', this)">🧸 Knuffels & Poppen</button>
+    <button class="nav-pill" onclick="window.location.href='/categorie/bouwen'">🧱 Bouwen & Constructie</button>
+    <button class="nav-pill" onclick="window.location.href='/categorie/knuffels'">🧸 Knuffels & Poppen</button>
     <button class="nav-pill" onclick="setCategory('🏎️ Auto's & Actie', this)">🏎️ Auto's & Actie</button>
-    <button class="nav-pill" onclick="setCategory('🎲 Bordspellen & Puzzels', this)">🎲 Bordspellen & Puzzels</button>
-    <button class="nav-pill xmas-pill" onclick="setCategory('🎄 Kerstcadeaus', this)">🎄 Kerstcadeaus</button>
+    <button class="nav-pill" onclick="window.location.href='/categorie/spellen'">🎲 Bordspellen & Puzzels</button>
+    <button class="nav-pill xmas-pill" onclick="window.location.href='/categorie/kerst'">🎄 Kerstcadeaus</button>
   </nav>
 
   <section class="hero-section">
@@ -67,7 +68,7 @@
 
     <div class="video-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;">
-        <strong>🎬 Tik@ToYs Kerst & Tech Commercial</strong>
+        <strong>🎬 TiK@ToYs Kerst & Tech Commercial</strong>
         <span style="background:#ef4444;padding:2px 8px;border-radius:10px;font-size:0.75rem;font-weight:bold;">LIVE</span>
       </div>
       <video id="hero-video" autoplay muted loop playsinline controls></video>
@@ -159,11 +160,11 @@
   <button class="support-btn" onclick="toggleSupport()">💬 Klantenservice & Hulp</button>
   <div id="support-box" class="support-box">
     <div class="support-header">
-      <span>🎧 Tik@ToYs Support</span>
+      <span>🎧 TiK@ToYs Support</span>
       <button onclick="toggleSupport()" style="background:none;border:none;color:white;cursor:pointer;font-weight:bold;">✕</button>
     </div>
     <div id="support-messages" class="support-messages">
-      <div class="msg-bot">Hoi! 👋 Welkom bij <b>Tik@ToYs</b>. Vraag mij gerust om cadeautips, levertijd of betaalopties!</div>
+      <div class="msg-bot">Hoi! 👋 Welkom bij <b>TiK@ToYs</b>. Vraag mij gerust om cadeautips, levertijd of betaalopties!</div>
     </div>
     <div style="display:flex;border-top:1px solid #334155;">
       <input type="text" id="support-input" placeholder="Typ je vraag..." style="flex:1;border:none;padding:0.7rem;background:#0f172a;color:white;outline:none;" onkeypress="if(event.key==='Enter')sendSupport()">
@@ -173,7 +174,7 @@
 
   <footer>
     <div class="footer-grid">
-      <div><h3 style="color:white;">🚀 Tik@ToYs Nederland</h3><p>Dé futuristische speelgoed- en kerstspecialist voor Nederland en België. Inclusief Sendcloud Track & Trace en 14 dagen retourrecht.</p></div>
+      <div><h3 style="color:white;">🚀 TiK@ToYs Nederland</h3><p>Dé futuristische speelgoed- en kerstspecialist voor Nederland en België. Inclusief Sendcloud Track & Trace en 14 dagen retourrecht.</p></div>
       <div><h4 style="color:white;">Klantenservice</h4><p>📦 Levertijd: 2-4 werkdagen<br>🔄 14 Dagen Bedenktijd<br>🎁 Ruimte-inpakservice<br>📧 support@tikatoys.nl</p></div>
       <div><h4 style="color:white;">Veilig Betalen</h4><div class="pay-badges"><span>iDEAL</span><span>Klarna.</span><span>PayPal</span><span>Apple Pay</span><span>Mastercard</span><span>VISA</span><span>Bancontact</span></div></div>
     </div>

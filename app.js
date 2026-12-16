@@ -103,7 +103,20 @@ window.render = function() {
     const img = document.createElement("img"); img.src = p.imageUrl; img.alt = p.name; img.loading = "lazy"; img.style.cssText = "width:100%;height:210px;object-fit:cover;border-radius:10px;display:block;"; img.onerror = function(){ this.onerror=null; this.src="https://placehold.co"; };
     aImg.appendChild(img); top.appendChild(aImg);
     const st = document.createElement("div"); st.className = "stars"; st.innerText = stars + " (" + (p.reviewsCount || 24) + ")"; top.appendChild(st);
-    const meta = document.createElement("div"); meta.style.cssText = "font-size:0.75rem;color:#38bdf8;margin-top:0.2rem;"; meta.innerText = p.category + " - " + p.ageMin + "-" + p.ageMax + " jaar"; top.appendChild(meta);
+    const meta = document.createElement("div"); meta.style.cssText = "font-size:0.8rem;margin-top:0.3rem;display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;";
+    const catSlug = (p.category || "").toLowerCase().includes("bouw") ? "bouwen"
+      : (p.category || "").toLowerCase().includes("knuffel") ? "knuffels"
+      : (p.category || "").toLowerCase().includes("auto") ? "autos"
+      : (p.category || "").toLowerCase().includes("spel") ? "spellen"
+      : "kerst";
+    const catLink = document.createElement("a");
+    catLink.href = "/categorie/" + catSlug;
+    catLink.style.cssText = "color:#ffca3a;text-decoration:none;font-weight:700;background:rgba(255,202,58,0.15);padding:2px 8px;border-radius:999px;border:1px solid #ffca3a;";
+    catLink.innerText = p.category;
+    const ageTag = document.createElement("span");
+    ageTag.style.cssText = "color:#72efdd;font-weight:600;";
+    ageTag.innerText = p.ageMin + "-" + p.ageMax + " jaar";
+    meta.appendChild(catLink); meta.appendChild(ageTag); top.appendChild(meta);
     const h3 = document.createElement("h3"); h3.style.cssText = "margin:0.35rem 0;font-size:1.05rem;";
     const aTitle = document.createElement("a"); aTitle.href = "/product?id=" + p.id; aTitle.style.cssText = "color:white;text-decoration:none;"; aTitle.innerText = p.name + " (🔍)";
     h3.appendChild(aTitle); top.appendChild(h3);

@@ -13,17 +13,18 @@ const navItems = new Array(
   new Array("/categorie/autos", "🏎️ Autos", "#cbd5e1"),
   new Array("/categorie/spellen", "(🎲) Spellen", "#cbd5e1"),
   new Array("/categorie/kerst", "(🎄) Kerstcadeaus", "#facc15"),
-  new Array("/over-ons", "ℹ️ Over Tik@ToYs", "#cbd5e1"),
+  new Array("/over-ons", "ℹ️ Over TiK@ToYs", "#cbd5e1"),
   new Array("/verzending", "(🚚) Verzending & Retour", "#cbd5e1"),
   new Array("/klanten", "(📋) Klanten & Orders", "#fbbf24")
 );
 function buildNav() {
-  const links = navItems.map(i => el("a", "href=" + JSON.stringify(i.at(0)) + " style=" + JSON.stringify("text-decoration:none;font-weight:700;color:" + i.at(2) + ";"), i.at(1))).join("");
-  return el("div", "style=" + JSON.stringify("background:#0f172a;border-bottom:1px solid #1e293b;padding:0.7rem 1.5rem;display:flex;gap:1.5rem;font-size:0.9rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem;"), links);
+  const brandBadge = el("a", "href='/' style='display:inline-flex;align-items:center;padding:0.25rem 0.85rem;border-radius:14px;border:2px solid #39ff14;background:rgba(57,255,20,0.14);color:#39ff14;font-weight:800;font-size:1.15rem;text-decoration:none;box-shadow:0 0 12px rgba(57,255,20,0.8);text-shadow:0 0 8px rgba(57,255,20,0.9);'", "\u{1F680} TiK@ToYs");
+  const links = navItems.map(i => el("a", "href=" + JSON.stringify(i.at(0)) + " style=" + JSON.stringify("text-decoration:none;font-weight:700;color:" + i.at(2) + ";padding:0.25rem 0.6rem;border-radius:999px;background:rgba(255,255,255,0.05);"), i.at(1))).join("");
+  return el("div", "style=" + JSON.stringify("background:#0f172a;border-bottom:2px solid #1e293b;padding:0.75rem 1.5rem;display:flex;gap:1rem;font-size:0.95rem;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:1.5rem;"), brandBadge + links);
 }
 function wrapPage(title, bodyHtml) {
-  const head = el("meta", "charset=" + JSON.stringify("utf-8")) + el("meta", "name=" + JSON.stringify("viewport") + " content=" + JSON.stringify("width=device-width,initial-scale=1")) + el("title", "", title + " - Tik@ToYs");
-  return "<!DOCTYPE html>" + el("html", "lang=" + JSON.stringify("nl"), el("head", "", head) + el("body", "style=" + JSON.stringify("font-family:sans-serif;background:#0b1120;color:white;margin:0;"), buildNav() + bodyHtml));
+  const head = el("meta", "charset=" + JSON.stringify("utf-8")) + el("meta", "name=" + JSON.stringify("viewport") + " content=" + JSON.stringify("width=device-width,initial-scale=1")) + el("title", "", title + " - TiK@ToYs");
+  return "<!DOCTYPE html>" + el("html", "lang=" + JSON.stringify("nl"), el("head", "", head) + el("body", "style=" + JSON.stringify("font-family:'Fredoka','Comic Sans MS',sans-serif;background:#0b1120;color:white;margin:0;"), buildNav() + bodyHtml));
 }
 async function forwardToCJ(orderId, customer, items) {
   try {
@@ -64,15 +65,15 @@ const server = http.createServer((req, res) => {
     return res.end(wrapPage(info.at(0), el("div", "style=" + JSON.stringify("max-width:1250px;margin:auto;padding:0 1.5rem 3rem;"), el("h1", "", info.at(0) + " (" + items.length + " artikelen)") + el("div", "style=" + JSON.stringify("display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem;"), cards))));
   }
   if (req.method === "GET" && url === "/over-ons") {
-    const body = el("div", "style=" + JSON.stringify("max-width:850px;margin:auto;padding:1rem 1.5rem 3rem;line-height:1.7;"), el("h1", "", "(🚀) Over Tik@ToYs Nederland") + el("p", "", "Tik@ToYs is de online speelgoed- en cadeauwinkel van Nederland en Belgie. Wij combineren leerzaam houten speelgoed, knuffels en bordspellen met de nieuwste gadgets en feestelijke kerstcadeaus.") + el("h3", "", "Waarom ouders voor Tik@ToYs kiezen:") + el("ul", "", el("li", "", el("strong", "", "100% Veilig & CE-gecertificeerd: ") + "Al ons speelgoed voldoet aan de Europese EN-71 veiligheidsnormen.") + el("li", "", el("strong", "", "Gratis Verzending vanaf € 20,-: ") + "Altijd geleverd met Track & Trace code.") + el("li", "", el("strong", "", "14 Dagen Bedenktijd: ") + "Niet tevreden? Eenvoudig retourneren via ons retourportaal.") + el("li", "", el("strong", "", "Cadeau-inpakservice: ") + "Optioneel feestelijk ingepakt geleverd.")) + el("p", "", "Vragen? Mail ons via " + el("strong", "", "support@tikatoys.nl") + " of gebruik de live chat rechtsonder op de hoofdpagina."));
+    const body = el("div", "style=" + JSON.stringify("max-width:850px;margin:auto;padding:1rem 1.5rem 3rem;line-height:1.7;"), el("h1", "", "(🚀) Over TiK@ToYs Nederland") + el("p", "", "TiK@ToYs is de online speelgoed- en cadeauwinkel van Nederland en Belgie. Wij combineren leerzaam houten speelgoed, knuffels en bordspellen met de nieuwste gadgets en feestelijke kerstcadeaus.") + el("h3", "", "Waarom ouders voor TiK@ToYs kiezen:") + el("ul", "", el("li", "", el("strong", "", "100% Veilig & CE-gecertificeerd: ") + "Al ons speelgoed voldoet aan de Europese EN-71 veiligheidsnormen.") + el("li", "", el("strong", "", "Gratis Verzending vanaf € 20,-: ") + "Altijd geleverd met Track & Trace code.") + el("li", "", el("strong", "", "14 Dagen Bedenktijd: ") + "Niet tevreden? Eenvoudig retourneren via ons retourportaal.") + el("li", "", el("strong", "", "Cadeau-inpakservice: ") + "Optioneel feestelijk ingepakt geleverd.")) + el("p", "", "Vragen? Mail ons via " + el("strong", "", "support@tikatoys.nl") + " of gebruik de live chat rechtsonder op de hoofdpagina."));
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-    return res.end(wrapPage("Over Tik@ToYs Nederland", body));
+    return res.end(wrapPage("Over TiK@ToYs Nederland", body));
   }
   if (req.method === "GET" && url === "/verzending") {
     const inpStyle = JSON.stringify("width:100%;padding:0.7rem;margin-bottom:0.8rem;border-radius:6px;border:1px solid #475569;background:#0f172a;color:white;");
     const formInner = "<input required placeholder=" + JSON.stringify("Ordernummer (bijv. 1797435068)") + " style=" + inpStyle + ">" + "<input required type=" + JSON.stringify("email") + " placeholder=" + JSON.stringify("Jouw e-mailadres") + " style=" + inpStyle + ">" + el("select", "style=" + inpStyle, el("option", "", "Reden: Past niet / niet naar wens") + el("option", "", "Reden: Verkeerd artikel besteld") + el("option", "", "Reden: Beschadigd aangekomen")) + el("button", "type=" + JSON.stringify("submit") + " style=" + JSON.stringify("background:#06b6d4;color:#0b1120;border:none;padding:0.8rem 1.4rem;border-radius:8px;font-weight:900;cursor:pointer;width:100%;"), "Retouraanvraag Versturen") + el("p", "id=" + JSON.stringify("retour-ok") + " style=" + JSON.stringify("display:none;color:#84cc16;font-weight:bold;margin-top:0.8rem;"), "✅ Je retouraanvraag is geregistreerd! Je ontvangt het retourlabel binnen 10 minuten per e-mail.");
     const onsubmitCode = "event.preventDefault();document.getElementById(String.fromCharCode(114,101,116,111,117,114,45,111,107)).style.display=String.fromCharCode(98,108,111,99,107);";
-    const body = el("div", "style=" + JSON.stringify("max-width:850px;margin:auto;padding:1rem 1.5rem 3rem;line-height:1.7;"), el("h1", "", "(🚚) Verzending & Levertijd") + el("ul", "", el("li", "", el("strong", "", "Gratis verzending: ") + "Bij bestellingen vanaf € 20,- (onder € 20,- rekenen wij € 3,95 verzendkosten).") + el("li", "", el("strong", "", "Levertijd: ") + "Binnen 2 tot 4 werkdagen in Nederland en Belgie.") + el("li", "", el("strong", "", "Track & Trace: ") + "Zodra je pakket ons magazijn verlaat, ontvang je direct een Track & Trace link.")) + "<hr style=" + JSON.stringify("border-color:#334155;margin:2rem 0;") + ">" + el("h2", "", "(🔄) Retourbeleid & Direct Retour Aanmelden") + el("p", "", "Je hebt bij Tik@ToYs altijd " + el("strong", "", "14 dagen wettelijke bedenktijd") + " na ontvangst. Vul hieronder je gegevens in om direct een retourlabel aan te vragen:") + el("form", "onsubmit=" + JSON.stringify(onsubmitCode) + " style=" + JSON.stringify("background:#1e293b;padding:1.5rem;border-radius:12px;border:1px solid #334155;max-width:480px;"), formInner));
+    const body = el("div", "style=" + JSON.stringify("max-width:850px;margin:auto;padding:1rem 1.5rem 3rem;line-height:1.7;"), el("h1", "", "(🚚) Verzending & Levertijd") + el("ul", "", el("li", "", el("strong", "", "Gratis verzending: ") + "Bij bestellingen vanaf € 20,- (onder € 20,- rekenen wij € 3,95 verzendkosten).") + el("li", "", el("strong", "", "Levertijd: ") + "Binnen 2 tot 4 werkdagen in Nederland en Belgie.") + el("li", "", el("strong", "", "Track & Trace: ") + "Zodra je pakket ons magazijn verlaat, ontvang je direct een Track & Trace link.")) + "<hr style=" + JSON.stringify("border-color:#334155;margin:2rem 0;") + ">" + el("h2", "", "(🔄) Retourbeleid & Direct Retour Aanmelden") + el("p", "", "Je hebt bij TiK@ToYs altijd " + el("strong", "", "14 dagen wettelijke bedenktijd") + " na ontvangst. Vul hieronder je gegevens in om direct een retourlabel aan te vragen:") + el("form", "onsubmit=" + JSON.stringify(onsubmitCode) + " style=" + JSON.stringify("background:#1e293b;padding:1.5rem;border-radius:12px;border:1px solid #334155;max-width:480px;"), formInner));
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
     return res.end(wrapPage("Verzending & Retour", body));
   }
@@ -80,7 +81,7 @@ const server = http.createServer((req, res) => {
     const klanten = fs.existsSync("klanten.json") ? JSON.parse(fs.readFileSync("klanten.json", "utf8")) : new Array();
     const rows = klanten.map(k => el("tr", "", el("td", "", k.name) + el("td", "", k.address + ", " + k.zip + " " + k.city) + el("td", "", k.phone) + el("td", "", String(k.ordersCount)) + el("td", "", "€ " + Number(k.totalSpent).toFixed(2)))).join("");
     const headerRow = el("tr", "", el("th", "", "Naam") + el("th", "", "Adres") + el("th", "", "Telefoon") + el("th", "", "Orders") + el("th", "", "Totaal Besteed"));
-    const body = el("div", "style=" + JSON.stringify("max-width:1000px;margin:auto;padding:1rem 1.5rem 3rem;"), el("h1", "", "(📋) Tik@ToYs Klantenoverzicht") + el("table", "border=" + JSON.stringify("1") + " cellpadding=" + JSON.stringify("10") + " style=" + JSON.stringify("border-collapse:collapse;width:100%;border-color:#334155;"), headerRow + (rows || el("tr", "", el("td", "colspan=" + JSON.stringify("5"), "Nog geen bestellingen geplaatst.")))));
+    const body = el("div", "style=" + JSON.stringify("max-width:1000px;margin:auto;padding:1rem 1.5rem 3rem;"), el("h1", "", "(📋) TiK@ToYs Klantenoverzicht") + el("table", "border=" + JSON.stringify("1") + " cellpadding=" + JSON.stringify("10") + " style=" + JSON.stringify("border-collapse:collapse;width:100%;border-color:#334155;"), headerRow + (rows || el("tr", "", el("td", "colspan=" + JSON.stringify("5"), "Nog geen bestellingen geplaatst.")))));
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
     return res.end(wrapPage("Klanten", body));
   }
@@ -110,7 +111,7 @@ const server = http.createServer((req, res) => {
       el("li", "", el("strong", "", "Voorraad: ") + p.stock + " stuks direct leverbaar")
     );
     const rightCol = el("div", "",
-      el("span", "style=" + JSON.stringify("background:#1e293b;padding:0.35rem 0.8rem;border-radius:6px;font-size:0.85rem;color:#38bdf8;font-weight:bold;"), p.category) +
+      el("a", "href=" + JSON.stringify("/categorie/" + ((p.category || "").toLowerCase().includes("bouw") ? "bouwen" : (p.category || "").toLowerCase().includes("knuffel") ? "knuffels" : (p.category || "").toLowerCase().includes("auto") ? "autos" : (p.category || "").toLowerCase().includes("spel") ? "spellen" : "kerst")) + " style=" + JSON.stringify("display:inline-block;background:rgba(255,202,58,0.18);padding:0.4rem 0.9rem;border-radius:999px;border:1.5px solid #ffca3a;font-size:0.9rem;color:#ffca3a;font-weight:bold;text-decoration:none;"), p.category + " \u2192") +
       el("h1", "style=" + JSON.stringify("margin:0.8rem 0;"), p.name) +
       el("p", "style=" + JSON.stringify("font-size:1.7rem;color:#84cc16;font-weight:900;"), "€ " + Number(p.price).toFixed(2).replace(".", ",")) +
       el("p", "style=" + JSON.stringify("line-height:1.6;color:#cbd5e1;"), p.longDescription || p.description) +
@@ -160,4 +161,4 @@ const server = http.createServer((req, res) => {
 });
 const PORT = process.env.PORT || 3000;
 setInterval(() => autoUpdateVideos().catch(() => {}), 24 * 60 * 60 * 1000);
-server.listen(PORT, () => { console.log("Tik@ToYs draait op poort " + PORT + " - alle paginas, videos, cadeauwijzer & CJ API actief!"); });
+server.listen(PORT, () => { console.log("TiK@ToYs draait op poort " + PORT + " - alle paginas, videos, cadeauwijzer & CJ API actief!"); });
