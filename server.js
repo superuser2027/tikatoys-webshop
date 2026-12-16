@@ -5,7 +5,7 @@ import fs from "fs";
 import path from "path";
 const CJ_API_KEY = process.env.CJ_API_KEY;
 const BASE_URL = ["https://developers.cjdropshipping", ".com/api2.0/v1"].join("");
-const el = (t, a, c) => "<" + t + (a ? " " + a : "") + ">" + (c ?? "") + "</" + t + ">";
+const el = (t, a, c) => "<" + t + (a ? " " + a : "") + ">" + (c "") + "</" + t + ">";
 const navItems = new Array(
   new Array("/", "(🏠) Winkel", "#38bdf8"),
   new Array("/categorie/bouwen", "(🧱) Bouwen", "#cbd5e1"),
@@ -87,16 +87,43 @@ const server = http.createServer((req, res) => {
   if (req.method === "GET" && url === "/product") {
     const id = new URL(req.url, "http://localhost").searchParams.get("id");
     const items = JSON.parse(fs.readFileSync("products.json", "utf8"));
-    const p = items.find(x => String(x.id) === String(id)) || items.at(0);
-    const imgHtml = "<img src=" + JSON.stringify(p.imageUrl) + " style=" + JSON.stringify("width:100%;border-radius:12px;margin-bottom:1rem;object-fit:cover;") + ">";
-    const leftCol = el("div", "", imgHtml + el("h3", "", "(🎬) Speelgoed in actie (Video)") + el("video", "src=" + JSON.stringify(p.videoUrl) + " controls autoplay muted loop style=" + JSON.stringify("width:100%;border-radius:12px;background:#000;"), ""));
-    const specs = el("ul", "style=" + JSON.stringify("line-height:1.8;color:#e2e8f0;"), el("li", "", el("strong", "", "Aanbevolen leeftijd: ") + (p.specs?.leeftijd || (p.ageMin + " t/m " + p.ageMax + " jaar"))) + el("li", "", el("strong", "", "Materiaal: ") + (p.specs?.materiaal || "Kindvriendelijk ABS / hout")) + el("li", "", el("strong", "", "Veiligheid: ") + (p.specs?.keurmerk || "CE-gecertificeerd (EN-71)")) + el("li", "", el("strong", "", "Verpakking: ") + (p.specs?.verpakking || "Inclusief cadeauverpakking")) + el("li", "", el("strong", "", "Levering: ") + (p.specs?.levertijd || "2-4 werkdagen met Track & Trace")) + el("li", "", el("strong", "", "Voorraad: ") + p.stock + " stuks direct leverbaar"));
-    const rightCol = el("div", "", el("span", "style=" + JSON.stringify("background:#1e293b;padding:0.3rem 0.7rem;border-radius:6px;font-size:0.85rem;"), p.category) + el("h1", "style=" + JSON.stringify("margin:0.8rem 0;"), p.name) + el("p", "style=" + JSON.stringify("font-size:1.6rem;color:#38bdf8;font-weight:bold;"), "€ " + Number(p.price).toFixed(2).replace(".", ",")) + el("p", "style=" + JSON.stringify("line-height:1.6;color:#cbd5e1;"), p.longDescription || p.description) + el("h3", "", "(📋) Specificaties & Veiligheid") + specs + el("a", "href=" + JSON.stringify("/?add=" + p.id) + " style=" + JSON.stringify("display:inline-block;margin-top:1rem;background:#22c55e;color:#052e16;padding:0.9rem 1.5rem;border-radius:8px;font-weight:bold;text-decoration:none;"), "(🛒) Direct bestellen"));
-    const body = el("div", "style=" + JSON.stringify("max-width:950px;margin:auto;padding:0 1.5rem 3rem;"), el("a", "href=" + JSON.stringify("/") + " style=" + JSON.stringify("color:#38bdf8;text-decoration:none;font-weight:bold;"), "← Terug naar alle speelgoed") + el("div", "style=" + JSON.stringify("display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.5rem;"), leftCol + rightCol));
+    const p = items.find(x => String(x.id) === String(id)) || items[0];
+    const rawV = p.videoUrl || "https://youtu.be";
+    const ytBase = ["https://www.youtube", ".com/embed/"].join("");
+    const ttBase = ["https://www.tiktok", ".com/embed/v2/"].join("");
+    let embedSrc = ytBase + "xQ6xgDI7Whc?autoplay=1&mute=1&loop=1&playlist=xQ6xgDI7Whc";
+    if (rawV.includes("/shorts/")) { const vid = rawV.split("/shorts/")[1].split(/[?&]/)[0]; embedSrc = ytBase + vid + "?autoplay=1&mute=1&loop=1&playlist=" + vid; }
+    else if (rawV.includes("v=")) { const vid = rawV.split("v=")[1].split(/[?&]/)[0]; embedSrc = ytBase + vid + "?autoplay=1&mute=1&loop=1&playlist=" + vid; }
+    else if (rawV.includes("youtu.be/")) { const vid = rawV.split("youtu.be/")[1].split(/[?&]/)[0]; embedSrc = ytBase + vid + "?autoplay=1&mute=1&loop=1&playlist=" + vid; }
+    else if (rawV.includes("tiktok.com")) { const m = rawV.match(/video\/(\d+)/); if (m) embedSrc = ttBase + m[1]; }
+
+    const imgHtml = el("img", "src=" + JSON.stringify(p.imageUrl) + " style=" + JSON.stringify("width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin-bottom:1rem;display:block;"), "");
+    const vidPlayer = el("iframe", "src=" + JSON.stringify(embedSrc) + " style=" + JSON.stringify("width:100%;height:310px;border:none;border-radius:12px;background:#000;") + " allow=" + JSON.stringify("autoplay; encrypted-media; fullscreen") + " allowfullscreen", "");
+    const leftCol = el("div", "", imgHtml + el("h3", "", "?? Speelgoed in actie (YouTube / TikTok)") + vidPlayer);
+
+    const specs = el("ul", "style=" + JSON.stringify("line-height:1.8;color:#e2e8f0;"),
+      el("li", "", el("strong", "", "Aanbevolen leeftijd: ") + (p.specs?.leeftijd || (p.ageMin + " t/m " + p.ageMax + " jaar"))) +
+      el("li", "", el("strong", "", "Materiaal: ") + (p.specs?.materiaal || "Kindvriendelijk ABS / hout")) +
+      el("li", "", el("strong", "", "Veiligheid: ") + (p.specs?.keurmerk || "CE-gecertificeerd (EN-71)")) +
+      el("li", "", el("strong", "", "Verpakking: ") + (p.specs?.verpakking || "Inclusief cadeauverpakking")) +
+      el("li", "", el("strong", "", "Levering: ") + (p.specs?.levertijd || "2-4 werkdagen met Track & Trace")) +
+      el("li", "", el("strong", "", "Voorraad: ") + p.stock + " stuks direct leverbaar")
+    );
+    const rightCol = el("div", "",
+      el("span", "style=" + JSON.stringify("background:#1e293b;padding:0.35rem 0.8rem;border-radius:6px;font-size:0.85rem;color:#38bdf8;font-weight:bold;"), p.category) +
+      el("h1", "style=" + JSON.stringify("margin:0.8rem 0;"), p.name) +
+      el("p", "style=" + JSON.stringify("font-size:1.7rem;color:#84cc16;font-weight:900;"), "? " + Number(p.price).toFixed(2).replace(".", ",")) +
+      el("p", "style=" + JSON.stringify("line-height:1.6;color:#cbd5e1;"), p.longDescription || p.description) +
+      el("h3", "", "?? Specificaties & Veiligheid") + specs +
+      el("a", "href=" + JSON.stringify("/?add=" + p.id) + " style=" + JSON.stringify("display:inline-block;margin-top:1rem;background:#22c55e;color:#052e16;padding:0.9rem 1.5rem;border-radius:8px;font-weight:bold;text-decoration:none;"), "?? Direct bestellen")
+    );
+    const body = el("div", "style=" + JSON.stringify("max-width:950px;margin:auto;padding:0 1.5rem 3rem;"),
+      el("a", "href=" + JSON.stringify("/") + " style=" + JSON.stringify("color:#38bdf8;text-decoration:none;font-weight:bold;"), "? Terug naar alle speelgoed") +
+      el("div", "style=" + JSON.stringify("display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.5rem;"), leftCol + rightCol)
+    );
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
     return res.end(wrapPage(p.name, body));
   }
-    if (req.method === "GET" && url === "/api/video-links") { res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" }); return res.end(fs.readFileSync("video-links.json")); }
   if (req.method === "GET" && url === "/api/products") { res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" }); return res.end(fs.readFileSync("products.json")); }
   if (req.method === "POST" && url === "/api/order") {
     let body = ""; req.on("data", chunk => body += chunk);
