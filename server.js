@@ -5,7 +5,7 @@ import fs from "fs";
 import path from "path";
 const CJ_API_KEY = process.env.CJ_API_KEY;
 const BASE_URL = ["https://developers.cjdropshipping", ".com/api2.0/v1"].join("");
-const el = (t, a, c) => "<" + t + (a ? " " + a : "") + ">" + (c "") + "</" + t + ">";
+const el = (t, a, c) => "<" + t + (a ? " " + a : "") + ">" + (c ?? "") + "</" + t + ">";
 const navItems = new Array(
   new Array("/", "(🏠) Winkel", "#38bdf8"),
   new Array("/categorie/bouwen", "(🧱) Bouwen", "#cbd5e1"),
