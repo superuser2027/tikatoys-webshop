@@ -99,7 +99,7 @@ const server = http.createServer((req, res) => {
 
     const imgHtml = el("img", "src=" + JSON.stringify(p.imageUrl) + " style=" + JSON.stringify("width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin-bottom:1rem;display:block;"), "");
     const vidPlayer = el("iframe", "src=" + JSON.stringify(embedSrc) + " style=" + JSON.stringify("width:100%;height:310px;border:none;border-radius:12px;background:#000;") + " allow=" + JSON.stringify("autoplay; encrypted-media; fullscreen") + " allowfullscreen", "");
-    const leftCol = el("div", "", imgHtml + el("h3", "", "🎬 Speelgoed in actie (YouTube / TikTok)") + vidPlayer);
+    const leftCol = el("div", "", imgHtml + el("h3", "", "🎬 Speelgoed in actie") + vidPlayer);
 
     const specs = el("ul", "style=" + JSON.stringify("line-height:1.8;color:#e2e8f0;"),
       el("li", "", el("strong", "", "Aanbevolen leeftijd: ") + (p.specs?.leeftijd || (p.ageMin + " t/m " + p.ageMax + " jaar"))) +
