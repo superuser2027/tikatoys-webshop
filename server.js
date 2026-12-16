@@ -1,4 +1,4 @@
-﻿import http from 'http';
+import http from 'http';
 import fs from 'fs';
 import path from 'path';
 
@@ -67,7 +67,7 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'text/css; charset=utf-8' });
     return res.end(fs.readFileSync('style.css'));
   }
-  if (req.method === 'GET' && url === '/app.js') {
+  if (req.method === 'GET' && url === '/app.js' || req.url.startsWith('/videos/')) {
     res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8' });
     return res.end(fs.readFileSync('app.js'));
   }
