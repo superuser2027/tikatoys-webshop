@@ -92,9 +92,9 @@ const server = http.createServer((req, res) => {
     const ytBase = ["https://www.youtube", ".com/embed/"].join("");
     const ttBase = ["https://www.tiktok", ".com/embed/v2/"].join("");
     let embedSrc = ytBase + "aqz-KE-bpKQ?autoplay=1&mute=1&loop=1&playlist=aqz-KE-bpKQ";
-    if (rawV.includes("/shorts/")) { const vid = rawV.split("/shorts/")[1].split(/[?&]/)[0]; embedSrc = ytBase + vid + "?autoplay=1&mute=1&loop=1&playlist=" + vid; }
-    else if (rawV.includes("v=")) { const vid = rawV.split("v=")[1].split(/[?&]/)[0]; embedSrc = ytBase + vid + "?autoplay=1&mute=1&loop=1&playlist=" + vid; }
-    else if (rawV.includes("youtu.be/")) { const vid = rawV.split("youtu.be/")[1].split(/[?&]/)[0]; embedSrc = ytBase + vid + "?autoplay=1&mute=1&loop=1&playlist=" + vid; }
+    if (rawV.includes("/shorts/")) { const vid = rawV.split("/shorts/")[1].split(/[?&]/)[0]; embedSrc = ytBase + vid + "?autoplay=1&mute=1&loop=1&vq=small&playsinline=1&playlist=" + vid; }
+    else if (rawV.includes("v=")) { const vid = rawV.split("v=")[1].split(/[?&]/)[0]; embedSrc = ytBase + vid + "?autoplay=1&mute=1&loop=1&vq=small&playsinline=1&playlist=" + vid; }
+    else if (rawV.includes("youtu.be/")) { const vid = rawV.split("youtu.be/")[1].split(/[?&]/)[0]; embedSrc = ytBase + vid + "?autoplay=1&mute=1&loop=1&vq=small&playsinline=1&playlist=" + vid; }
     else if (rawV.includes("tiktok.com")) { const m = rawV.match(/video\/(\d+)/); if (m) embedSrc = ttBase + m[1]; }
 
     const imgHtml = el("img", "src=" + JSON.stringify(p.imageUrl) + " style=" + JSON.stringify("width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin-bottom:1rem;display:block;"), "");

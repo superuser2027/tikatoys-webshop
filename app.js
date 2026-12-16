@@ -7,7 +7,7 @@ let selectedPay = "iDEAL";
 function toPlaylistEmbed(ids) {
   const base = ["https://www.youtube-nocookie", ".com/embed/"].join("");
   const list = (Array.isArray(ids) && ids.length) ? ids : ["aqz-KE-bpKQ", "YE7VzlLtp-4", "eRsGyueVLvQ"];
-  return base + list[0] + "?autoplay=1&mute=1&loop=1&playlist=" + list.join(",") + "&controls=0&modestbranding=1&rel=0&playsinline=1";
+  return base + list[0] + "?autoplay=1&mute=1&loop=1&playlist=" + list.join(",") + "&controls=0&modestbranding=1&rel=0&playsinline=1&vq=small";
 }
 function applySeasonVideos(data) {
   const r = Array.isArray(data?.reels) ? data.reels : [];
